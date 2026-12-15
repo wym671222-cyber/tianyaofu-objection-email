@@ -9,7 +9,7 @@ description: 代天曜府业主向深圳市规划和自然资源局龙华管理�
 
 - 收件邮箱：`longhglj@pnr.sz.gov.cn`
 - 邮件主题：`天曜府项目1栋四单元裙楼建筑物功能转换公示异议（{姓名}）`
-- 正文模板：本仓库 `templates/objection-letter.md`（在线地址 `https://raw.githubusercontent.com/wym671222-cyber/tianyaofu-objection-email/main/templates/objection-letter.md`）
+- 正文模板：本仓库 `templates/objection-letter.md`（在线地址 `https://raw.githubusercontent.com/wym671222-cyber/tianyaofu-objection-email/refs/heads/main/templates/objection-letter.md`）
 
 ## 执行流程
 

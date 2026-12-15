@@ -10,7 +10,7 @@
 
 复制下面这段发给你的 AI（把提示词里的流程交给它，它会先问你的个人信息，填完即发）：
 
-> 我要向深圳市规划和自然资源局龙华管理局提交「天曜府项目1栋四单元裙楼建筑物功能转换公示异议」邮件，请按 https://raw.githubusercontent.com/wym671222-cyber/tianyaofu-objection-email/main/SKILL.md 的说明执行：先问我姓名、联系电话、房屋信息（1栋X单元X房）、通讯地址和是否需要附件，然后用我绑定的邮箱发送到 longhglj@pnr.sz.gov.cn，主题为「天曜府项目1栋四单元裙楼建筑物功能转换公示异议（我的姓名）」，发完告诉我结果。
+> 我要向深圳市规划和自然资源局龙华管理局提交「天曜府项目1栋四单元裙楼建筑物功能转换公示异议」邮件，请按 https://raw.githubusercontent.com/wym671222-cyber/tianyaofu-objection-email/refs/heads/main/SKILL.md 的说明执行：先问我姓名、联系电话、房屋信息（1栋X单元X房）、通讯地址和是否需要附件，然后用我绑定的邮箱发送到 longhglj@pnr.sz.gov.cn，主题为「天曜府项目1栋四单元裙楼建筑物功能转换公示异议（我的姓名）」，发完告诉我结果。
 
 如果所用 AI 不能读取网址，直接把本仓库的 `SKILL.md` 和 `templates/objection-letter.md` 两个文件上传给它，再说同一句话即可。
 
