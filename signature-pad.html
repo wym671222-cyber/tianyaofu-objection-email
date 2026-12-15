@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#10263a">
+<title>手写签名 · 天曜府公示异议</title>
+<style>
+  :root{
+    --ink:#12212e;
+    --muted:#5f7080;
+    --line:#e2e5e8;
+    --navy:#17405f;
+    --navy-deep:#0f2c44;
+    --danger:#b63b2e;
+    --paper:#f3f2ee;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1000px 600px at 85% -10%,rgba(67,125,170,.28),transparent 60%),
+      linear-gradient(150deg,#0d2235 0%,#183d5c 100%);
+    min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+  /* ---------- 弹窗 ---------- */
+  .backdrop{
+    position:fixed;inset:0;background:rgba(6,17,27,.55);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;padding:18px;
+    animation:fadein .25s ease both;
+  }
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .modal{
+    width:min(560px,100%);
+    max-height:calc(100dvh - 36px);
+    overflow:auto;
+    background:#fff;border-radius:22px;
+    box-shadow:0 30px 80px rgba(0,0,0,.35),0 2px 0 rgba(255,255,255,.4) inset;
+    padding:20px 20px 18px;
+    animation:pop .34s var(--ease) both;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  .m-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--danger);background:#fbecea;border:1px solid #f1c9c3;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+  .m-head h1{margin:0;font-size:20px;line-height:1.35;letter-spacing:-.01em}
+  .m-head p{margin:5px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+  .m-head p b{color:var(--ink)}
+  .close{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);display:grid;place-items:center;font-size:17px;line-height:1;text-decoration:none}
+  .close:hover{background:var(--paper)}
+
+  .who{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin:0 2px 7px}
+  .who b{color:var(--ink);font-weight:700}
+  .pad-wrap{
+    position:relative;background:#fcfcfa;border:1.5px dashed #b9c7d4;border-radius:14px;
+    overflow:hidden;touch-action:none;
+  }
+  .pad-wrap.signed{border-style:solid;border-color:#cfe0ec;background:#fff}
+  canvas{display:block;width:100%;height:220px;touch-action:none;cursor:crosshair}
+  .pad-line{position:absolute;left:22px;right:22px;bottom:44px;height:1px;background:#c9d5df;pointer-events:none}
+  .pad-line::before{content:"签名";position:absolute;left:0;bottom:6px;font-size:11px;color:#9aabb9;letter-spacing:.08em}
+  .placeholder{
+    position:absolute;left:0;right:0;top:44%;text-align:center;font-size:15px;color:#a8b6c3;
+    pointer-events:none;transition:opacity .2s;
+  }
+  .pad-wrap.signed .placeholder{opacity:0}
+
+  .tools{display:flex;align-items:center;gap:8px;margin:10px 0 12px}
+  .tool-btn{border:1px solid var(--line);background:#fff;color:#40505f;border-radius:9px;padding:6px 11px;font-size:12.5px;font-weight:650}
+  .tool-btn:hover{background:var(--paper)}
+  .tool-btn:disabled{opacity:.4;cursor:default}
+  .tools .count{margin-left:auto;font-size:12px;color:var(--muted)}
+  .tools .count.ok{color:#1f7a4d;font-weight:700}
+
+  .hint{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0 0 12px}
+  .hint b{color:var(--ink)}
+  .actions{display:flex;gap:9px}
+  .btn{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    border-radius:12px;padding:12px 16px;font-size:15px;font-weight:750;line-height:1.4;text-decoration:none;
+    border:1px solid transparent;transition:transform .14s var(--ease),background .18s,opacity .2s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy-deep)}
+  .btn.primary:disabled{background:#c3ced8;cursor:not-allowed;transform:none}
+  .btn.ghost{flex:0 0 auto;background:#fff;color:var(--navy);border-color:#c5d3df}
+  .btn.ghost:hover{background:#f2f7fb}
+  .btn.small{flex:0 0 auto;font-size:13px;padding:8px 13px;border-radius:10px}
+  .btn:focus-visible,.tool-btn:focus-visible,.close:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+  /* ---------- 结果面板 ---------- */
+  .result{display:none;text-align:center;animation:fadein .25s ease both}
+  .result.show{display:block}
+  .ok-ring{width:46px;height:46px;border-radius:50%;background:#eaf6ef;color:#1f7a4d;display:grid;place-items:center;margin:2px auto 10px;font-size:23px;border:1px solid #bfe2ce}
+  .result h2{margin:0 0 4px;font-size:19px}
+  .result p.sub{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.65}
+  .sig-preview{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;
+    min-height:120px;display:flex;align-items:center;justify-content:center;
+    background-image:linear-gradient(#fff 0 0),linear-gradient(90deg,rgba(23,64,95,.035) 1px,transparent 1px),linear-gradient(rgba(23,64,95,.035) 1px,transparent 1px);
+    background-size:auto,16px 16px,16px 16px;background-blend-mode:normal;
+  }
+  .sig-preview img{max-width:100%;max-height:170px;display:block}
+  .result-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 4px}
+  .tip-box{font-size:12.5px;line-height:1.7;text-align:left;background:#f6f8fa;border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:#40505f;margin-top:12px}
+  .tip-box b{color:var(--ink)}
+  .b64{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:9px;padding:8px 9px;font-size:11px;font-family:ui-monospace,Menlo,monospace;color:var(--muted);resize:none}
+  .b64[hidden]{display:none}
+
+  .toast{
+    position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:#0e1b26;color:#fff;font-size:13px;font-weight:650;padding:9px 15px;border-radius:11px;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);transition:.22s var(--ease);z-index:99;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:560px){
+    body{padding:0;background:#fff;align-items:stretch}
+    .backdrop{padding:0;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;align-items:stretch}
+    .modal{width:100%;max-height:none;min-height:100dvh;border-radius:0;box-shadow:none;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+    canvas{height:250px}
+    .m-head h1{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- 第一步：手写签名弹窗 -->
+<div class="backdrop" id="backdrop">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <div class="m-head">
+      <div>
+        <span class="badge">✍️ 手写亲笔签名</span>
+        <h1 id="dlgTitle">请用手指或鼠标写下你的姓名</h1>
+        <p>公示要求「真实姓名（<b>须由提交人签名</b>）」，指的是<b>手写亲笔签名</b>，不是在正文里打名字。</p>
+      </div>
+      <button class="close" type="button" id="closeBtn" aria-label="关闭" title="关闭">×</button>
+    </div>
+
+    <div class="who">
+      <span>签名人：<b id="whoName">本人</b></span>
+      <span>请用黑色笔迹签在虚线框内</span>
+    </div>
+
+    <div class="pad-wrap" id="padWrap">
+      <canvas id="pad" aria-label="手写签名区域"></canvas>
+      <div class="pad-line"></div>
+      <div class="placeholder" id="placeholder">在这里签下你的名字</div>
+    </div>
+
+    <div class="tools">
+      <button class="tool-btn" type="button" id="undoBtn" disabled>撤销一笔</button>
+      <button class="tool-btn" type="button" id="clearBtn" disabled>清除重写</button>
+      <span class="count" id="strokeCount">还没有签名</span>
+    </div>
+
+    <p class="hint"><b>提示：</b>手机横放或竖放都可以；签好后点「确认签名」，系统会生成一张透明底 PNG 手写签名图片，作为邮件附件或个人签字凭证。签名只在本机浏览器内处理，不会上传。</p>
+
+    <div class="actions">
+      <button class="btn primary" type="button" id="confirmBtn" disabled>确认签名，生成 PNG</button>
+    </div>
+  </section>
+</div>
+
+<!-- 第二步：生成结果 -->
+<div class="backdrop" id="resultBackdrop" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+    <div class="result show" id="resultPanel">
+      <div class="ok-ring" aria-hidden="true">✓</div>
+      <h2 id="resTitle">手写签名已生成</h2>
+      <p class="sub">请保存这张签名图片，并把它作为附件（或上传到对话里）交给你的 AI，与异议函一并发送。</p>
+
+      <div class="sig-preview" id="sigPreview"><img id="sigImg" alt="手写签名预览"></div>
+
+      <div class="result-actions">
+        <a class="btn primary small" id="downloadBtn" download="天曜府-手写签名.png" href="#">下载签名 PNG</a>
+        <button class="btn ghost small" type="button" id="copyB64Btn">复制 Base64</button>
+        <button class="btn ghost small" type="button" id="againBtn">重新签名</button>
+      </div>
+
+      <div class="tip-box">
+        <b>怎么交给 AI：</b><br>
+        ① 手机上：长按上方签名图保存到相册，再在对话里作为图片上传；或点「下载签名 PNG」。<br>
+        ② 电脑上：点「下载签名 PNG」，告诉 AI 文件已下载（文件名 <code id="fileNameTip">天曜府-手写签名.png</code>）。<br>
+        ③ 如果下载不方便：点「复制 Base64」，把复制的内容粘贴给 AI，让它还原成 PNG 附件。
+        <textarea class="b64" id="b64Area" rows="3" readonly hidden aria-label="签名 Base64 数据"></textarea>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+
+<script>
+(function(){
+  'use strict';
+  var qs = new URLSearchParams(location.search);
+  var rawName = (qs.get('name') || '').trim();
+  var signerName = rawName ? rawName.slice(0, 20) : '';
+  var safeName = signerName.replace(/[\\/:*?"<>|\s]/g, '');
+  var fileName = '天曜府-' + (safeName ? safeName + '-' : '') + '手写签名.png';
+  if(signerName){
+    document.getElementById('whoName').textContent = signerName;
+  }
+  document.getElementById('downloadBtn').setAttribute('download', fileName);
+  document.getElementById('fileNameTip').textContent = fileName;
+
+  var backdrop = document.getElementById('backdrop');
+  var resultBackdrop = document.getElementById('resultBackdrop');
+  var padWrap = document.getElementById('padWrap');
+  var canvas = document.getElementById('pad');
+  var ctx = canvas.getContext('2d');
+  var placeholder = document.getElementById('placeholder');
+  var undoBtn = document.getElementById('undoBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var confirmBtn = document.getElementById('confirmBtn');
+  var strokeCount = document.getElementById('strokeCount');
+  var toast = document.getElementById('toast');
+  var toastTimer;
+
+  var dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  var W = 0, H = 0;            /* CSS 像素尺寸 */
+  var strokes = [];            /* [{points:[{x,y,p}]}]，坐标为画布内 CSS 像素 */
+  var current = null;
+  var drawing = false;
+
+  function showToast(msg){
+    toast.textContent = msg || '已复制';
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+
+  function resizeCanvas(keep){
+    var rect = canvas.getBoundingClientRect();
+    var newW = Math.max(1, Math.round(rect.width));
+    var newH = Math.max(1, Math.round(rect.height));
+    if(W && H && strokes.length && newW !== W){
+      var sx = newW / W, sy = newH / H;
+      strokes.forEach(function(s){
+        s.points.forEach(function(p){ p.x *= sx; p.y *= sy; });
+      });
+    }
+    W = newW; H = newH;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    redraw();
+  }
+
+  function drawStroke(stroke, targetCtx){
+    var pts = stroke.points;
+    if(!pts.length) return;
+    var c = targetCtx || ctx;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    c.strokeStyle = '#0f1c29';
+    if(pts.length === 1){
+      c.beginPath();
+      c.fillStyle = '#0f1c29';
+      c.arc(pts[0].x, pts[0].y, 1.6 + (pts[0].p || .5) * 1.4, 0, Math.PI * 2);
+      c.fill();
+      return;
+    }
+    for(var i = 1; i < pts.length; i++){
+      var prev = pts[i - 1], cur = pts[i];
+      var mid = { x: (prev.x + cur.x) / 2, y: (prev.y + cur.y) / 2 };
+      var prevMid = i > 1
+        ? { x: (pts[i - 2].x + prev.x) / 2, y: (pts[i - 2].y + prev.y) / 2 }
+        : { x: prev.x, y: prev.y };
+      c.beginPath();
+      c.lineWidth = 2.6 + ((prev.p || .5) + (cur.p || .5)) * 1.3;
+      c.moveTo(prevMid.x, prevMid.y);
+      c.quadraticCurveTo(prev.x, prev.y, mid.x, mid.y);
+      c.stroke();
+    }
+  }
+
+  function redraw(){
+    ctx.clearRect(0, 0, W, H);
+    strokes.forEach(function(s){ drawStroke(s); });
+    var has = strokes.length > 0;
+    padWrap.classList.toggle('signed', has);
+    undoBtn.disabled = !has;
+    clearBtn.disabled = !has;
+    confirmBtn.disabled = !has;
+    strokeCount.textContent = has ? ('已写 ' + strokes.length + ' 笔') : '还没有签名';
+    strokeCount.classList.toggle('ok', has);
+  }
+
+  function posOf(e){
+    var rect = canvas.getBoundingClientRect();
+    return {
+      x: Math.max(0, Math.min(rect.width, e.clientX - rect.left)),
+      y: Math.max(0, Math.min(rect.height, e.clientY - rect.top)),
+      p: (e.pointerType === 'pen' && e.pressure) ? e.pressure : 0.5
+    };
+  }
+
+  canvas.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    try { canvas.setPointerCapture(e.pointerId); } catch(err){}
+    drawing = true;
+    current = { points: [posOf(e)] };
+    strokes.push(current);
+    redraw();
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if(!drawing || !current) return;
+    e.preventDefault();
+    var evs = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : null;
+    if(evs && evs.length){
+      for(var i = 0; i < evs.length; i++) current.points.push(posOf(evs[i]));
+    } else {
+      current.points.push(posOf(e));
+    }
+    redraw();
+  });
+  function endStroke(e){
+    if(!drawing) return;
+    drawing = false;
+    current = null;
+    try { if(e && e.pointerId !== undefined) canvas.releasePointerCapture(e.pointerId); } catch(err){}
+    redraw();
+  }
+  canvas.addEventListener('pointerup', endStroke);
+  canvas.addEventListener('pointercancel', endStroke);
+  canvas.addEventListener('pointerleave', function(e){ if(drawing && e.pointerType === 'mouse') endStroke(e); });
+
+  undoBtn.addEventListener('click', function(){ strokes.pop(); redraw(); });
+  clearBtn.addEventListener('click', function(){ strokes = []; redraw(); });
+
+  /* ---- export trimmed transparent PNG ---- */
+  var lastDataUrl = '';
+  var lastBlob = null;
+  function exportPNG(){
+    if(!strokes.length) return null;
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity, hasPoint = false;
+    strokes.forEach(function(s){
+      s.points.forEach(function(p){
+        hasPoint = true;
+        if(p.x < minX) minX = p.x;
+        if(p.y < minY) minY = p.y;
+        if(p.x > maxX) maxX = p.x;
+        if(p.y > maxY) maxY = p.y;
+      });
+    });
+    if(!hasPoint) return null;
+    var padX = 18, padY = 14;
+    minX = Math.max(0, minX - padX); minY = Math.max(0, minY - padY);
+    maxX = Math.min(W, maxX + padX); maxY = Math.min(H, maxY + padY);
+    var w = Math.max(40, maxX - minX), h = Math.max(28, maxY - minY);
+    var scale = Math.min(3, Math.max(1, 900 / w));
+    var out = document.createElement('canvas');
+    out.width = Math.round(w * scale);
+    out.height = Math.round(h * scale);
+    var octx = out.getContext('2d');
+    octx.setTransform(scale, 0, 0, scale, 0, 0);
+    octx.translate(-minX, -minY);
+    strokes.forEach(function(s){ drawStroke(s, octx); });
+    return out.toDataURL('image/png');
+  }
+
+  function dataUrlToBlob(dataUrl){
+    var parts = dataUrl.split(',');
+    var mime = (parts[0].match(/:(.*?);/) || [,'image/png'])[1];
+    var bin = atob(parts[1]);
+    var len = bin.length;
+    var arr = new Uint8Array(len);
+    for(var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
+  var sigImg = document.getElementById('sigImg');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var b64Area = document.getElementById('b64Area');
+
+  confirmBtn.addEventListener('click', function(){
+    var dataUrl = exportPNG();
+    if(!dataUrl){ showToast('还没有签名，请先手写'); return; }
+    lastDataUrl = dataUrl;
+    try { lastBlob = dataUrlToBlob(dataUrl); } catch(e){ lastBlob = null; }
+    sigImg.src = dataUrl;
+    if(lastBlob && window.URL && URL.createObjectURL){
+      var objUrl = URL.createObjectURL(lastBlob);
+      downloadBtn.href = objUrl;
+      downloadBtn.setAttribute('download', fileName);
+    } else {
+      downloadBtn.href = dataUrl;
+    }
+    b64Area.value = dataUrl;
+    b64Area.hidden = true;
+    backdrop.hidden = true;
+    resultBackdrop.hidden = false;
+    window.scrollTo(0, 0);
+    /* 桌面端尝试自动下载；手机端保留在结果页，方便长按预览图保存或点按钮下载 */
+    if(!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches)){
+      try { downloadBtn.click(); } catch(e){}
+    }
+  });
+
+  document.getElementById('againBtn').addEventListener('click', function(){
+    resultBackdrop.hidden = true;
+    backdrop.hidden = false;
+    /* keep strokes so user can adjust or clear */
+  });
+
+  document.getElementById('copyB64Btn').addEventListener('click', function(){
+    if(!lastDataUrl) return;
+    b64Area.hidden = false;
+    var text = lastDataUrl;
+    function done(){ showToast('已复制 Base64，粘贴给 AI 即可'); }
+    function fail(){
+      b64Area.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ showToast('复制失败，请长按下方文本框全选复制'); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fail);
+    } else fail();
+  });
+
+  document.getElementById('closeBtn').addEventListener('click', function(){
+    /* 关闭仅隐藏；可刷新重开。避免误触导致已画内容丢失，先确认 */
+    if(strokes.length && !window.confirm('关闭后当前签名不会保留，确定关闭吗？')) return;
+    backdrop.hidden = true;
+    resultBackdrop.hidden = false;
+    resultBackdrop.querySelector('.modal').innerHTML =
+      '<div class="result show"><h2>已关闭签名板</h2><p class="sub">如需重新签名，请刷新页面或再次打开本链接。</p></div>';
+  });
+
+  /* init */
+  resizeCanvas(false);
+  window.addEventListener('resize', function(){ resizeCanvas(true); });
+  if(window.ResizeObserver){
+    var ro = new ResizeObserver(function(){ resizeCanvas(true); });
+    ro.observe(padWrap);
+  }
+  redraw();
+})();
+</script>
+</body>
+</html>
