@@ -341,22 +341,23 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 #ai .results+p{font-size:14px;color:var(--sub);margin:2px 0 12px}
 #ai .tableFrame{background:#fff;border-radius:15px;border:1px solid #d4e0d8;overflow:hidden}
 #agentTable{width:100%;border-collapse:separate;border-spacing:0;text-align:left;table-layout:fixed;line-height:1.5;font-size:16px}
-#agentTable col:first-child{width:29%}
-#agentTable col:nth-child(2){width:22%}
+#agentTable col:first-child{width:25%}
+#agentTable col:nth-child(2){width:32%}
 #agentTable th,#agentTable td{padding:14px 16px;vertical-align:middle;border-bottom:1px solid var(--edge);text-align:left;overflow-wrap:anywhere}
-#agentTable thead th,#agentTable th.sectionLabel{background:#e8efea;font-size:14px;line-height:1.4;color:#375b51;padding:10px 16px;font-weight:600}
-#agentTable th.sectionLabel{background:#f3f5f3;color:var(--sub);font-weight:500}
+#agentTable thead th{background:#e8efea;font-size:14px;line-height:1.4;color:#375b51;padding:10px 16px;font-weight:600}
 #agentTable td{color:#39564f}
 #agentTable tr[data-entry]{cursor:pointer}
 #agentTable tr[data-entry]:hover,#agentTable tr[data-entry]:focus-within{background:#f1f7f3}
-#agentTable tr:last-child:not(.divider)>:is(th,td){border-bottom:0}
 #agentTable th a{display:flex;align-items:center;justify-content:space-between;gap:3px;line-height:1.42;min-height:44px;text-decoration:none;font-weight:650}
 #agentTable th a small{display:block;font-size:.95em;font-weight:500;color:inherit}
 #agentTable th a svg{height:16px;width:16px;flex:none;color:#548478}
-#agentTable .answer{font-weight:650;color:#2e5148;line-height:1.4}
-#agentTable .conditional{color:#904717}
-#agentTable .conditional span{display:block;font-size:13px;font-weight:500}
-#agentTable tfoot td{background:#f7faf7;color:#48635b;font-size:14px;padding:11px 16px;border-top:1px solid var(--edge)}
+#agentTable .condition{color:#39564f}
+#agentTable .recommend strong{display:block;font-weight:650;color:var(--ink);margin-bottom:2px}
+#agentTable .recommend span{color:#3c5750}
+#agentTable tbody.personalRows:hover th{background:#f1f7f3}
+#agentTable tbody th a:focus-visible{outline-offset:1px}
+#agentTable tfoot b{color:var(--pine)}
+#agentTable tfoot td{background:#f4f8f4;color:#48635b;font-size:14px;padding:12px 16px;border-bottom:0}
 #ai #caseHeading{font-size:clamp(23px,4vw,31px)}
 #ai .caseIntro{font-size:15px;color:var(--sub);margin:8px 0}
 #ai .caseReturn{font-weight:600;display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0}
@@ -366,16 +367,19 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
  #ai #expandPrompt{padding-left:13px}
  #ai #copyTask{font-size:15px;padding:9px 12px;min-height:44px}
  #agentTable{font-size:14px}
- #agentTable col:first-child{width:34%}
- #agentTable col:nth-child(2){width:23%}
+ #agentTable col:first-child{width:32%}
+ #agentTable col:nth-child(2){width:28%}
  #agentTable th,#agentTable td{padding:10px 5px}
  #agentTable th:first-child{padding-left:11px}
  #agentTable td:last-child{padding-right:10px}
- #agentTable thead th,#agentTable th.sectionLabel{padding:9px 5px;font-size:13px}
- #agentTable thead th:first-child,#agentTable th.sectionLabel{padding-left:11px}
- #agentTable th a svg{width:13px}
+ #agentTable thead th{padding:9px 5px;font-size:13px}
+ #agentTable thead th:first-child{padding-left:11px}
+ #agentTable th a{font-size:13.5px;gap:1px}
+ #agentTable th a svg{width:11px}
+ #agentTable .condition{font-size:13.5px}
+ #agentTable .recommend span{font-size:13.5px}
+ #agentTable .recommend strong{line-height:1.45}
  #agentTable tfoot td{font-size:13px;padding:10px 11px}
- #agentTable .conditional span{font-size:12px}
  #ai .results{font-size:19px}
  #ai .results+p{font-size:13px}
 }
@@ -384,9 +388,12 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
  #ai #copyTask{font-size:14px;padding:9px}
  #ai #copyTask svg{display:none}
  #agentTable{font-size:13px}
- #agentTable th:first-child,#agentTable thead th:first-child,#agentTable th.sectionLabel{padding-left:8px}
- #agentTable th a{gap:1px;font-size:12.5px}
+ #agentTable th:first-child,#agentTable thead th:first-child{padding-left:7px}
+ #agentTable th a{gap:0;font-size:12px}
  #agentTable th a svg{width:10px}
+ #agentTable col:first-child{width:33%}
+ #agentTable col:nth-child(2){width:27%}
+ #agentTable .condition,#agentTable .recommend span{font-size:13px}
  #agentTable th,#agentTable td{padding:9px 3px}
  #agentTable thead th{padding:8px 3px;font-size:12px}
 }
@@ -447,7 +454,7 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 <p class="sub">以下两种方式选一种。都要准备本人签字的整封意见函和有效身份证明复印件。</p>
 <div class="paths">
 <a class="path" id="byHand" href="#manual" target="_blank" rel="noopener"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1ZM17 4l3 3"/></svg></i><span>自己填表签名<small>网页自动生成，或打印后亲签</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<a class="path ghost" id="byAI" href="#ai" target="_blank" rel="noopener"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM19 2v6m-3-3h6m-2 12v5m-2.5-2.5h5"/></svg></i><span>复制一句话给 AI<small>AI 先判断能否代发，再帮你办</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="path ghost" id="byAI" href="#ai" target="_blank" rel="noopener"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM19 2v6m-3-3h6m-2 12v5m-2.5-2.5h5"/></svg></i><span>复制一句话给 AI<small>按你的邮箱设置，跟着提示操作</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </div>
 <details id="sent"><summary><span>已发请自查，部分旧稿邮箱有误<b id="officialEmail">longhglj@pnr.sz.gov.cn</b></span></summary><div>
 <p class="tip">打开自己邮箱的「已发送」，展开收件人看完整地址。无需粘贴邮件、截图或提供证件。</p>
@@ -499,7 +506,7 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 <div id="aiHub">
 <div class="cmd">
 <div class="row spread"><h1>复制一句话给 AI</h1><button type="button" id="copyTask" data-copy="fullPrompt"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2.7"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>一键复制</button></div>
-<pre id="fullPrompt" tabindex="0">请帮我办理天曜府公示异议，先判断该由我手动发邮件，还是你能用我的邮箱代发。<span class="moreText">
+<pre id="fullPrompt" tabindex="0">请根据我当前的邮箱权限，在这条对话里一步步帮我办理天曜府公示异议。<span class="moreText">
 有 tianyaofu-objection-email 技能就调用，没有就按下文做，无需安装。不要让我选流程、查绑定、另开网页填表或再复制指令。已提交或投递不明时，只指导我自己核对记录，不查邮箱、不收资料、不重发。未提交但不在北京时间 2026 年 12 月 14 至 23 日公示期内或日期不明，只给空白稿，不收资料、不发信。
 
 公示期内首次办理，先只读检查本任务能否确认我的发件账号、授权有效且已启用、可向下方唯一收件地址外发、能把我指定的多个原文件附在同一封邮件里。不搜文件、不读邮件、不试发。回复首行直接给结论和一句原因。全部证实才说「可由我代发，确认后发送」，任一缺失、未知或我不愿上传就说「本人手动发」，并继续帮我拟函。仅绑定邮箱或聊天能收文件不够。不索要密码、授权码或验证码。若我主动要求绑定，指导走官方授权，完成后重新判断。
@@ -508,20 +515,21 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 
 请直接写好邮件。唯一收件人 longhglj@pnr.sz.gov.cn ，标题「天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名」，保留加号换真名。两类附件为本人签字整函和有效身份证明复印件，房产证非必交。手动发时不收文件，给可复制邮件，教我在本人邮箱添加两类附件并发送。代发前复查日期和权限，先征得我同意让平台处理材料，再在原对话提示我提供这两类文件，自动整理附件，逐项核实实际附入的原文件，缺件就停。预览发件账号、收件人、标题、正文和实际附件清单，只有我核对后明确授权才在公示期内发送一次。发送时复查权限，结果不明不重试。模拟时只用虚拟资料，严禁登录、绑定、查询真实账号、建立真实草稿或发送。</span></pre>
 <button id="expandPrompt" aria-expanded="false" aria-controls="fullPrompt">展开完整指令 ↓</button></div>
-<h2 class="results" id="resultTitle">哪些 AI 能代发邮件？</h2>
-<p id="resultHelp">粘贴给 AI 即可开始。点名称看步骤。</p>
+<h2 class="results" id="resultTitle">哪种方式适合你？</h2>
+<p id="resultHelp">对照助手类型和邮箱状态，点名称看步骤。</p>
 <div class="tableFrame"><table id="agentTable" aria-labelledby="resultTitle" aria-describedby="resultHelp">
 <colgroup><col><col><col></colgroup>
-<thead><tr class="divider"><th scope="col">AI 助手</th><th scope="col">能否代发</th><th scope="col">iPhone 实测</th></tr></thead>
-<tbody>
-<tr data-entry="doubao"><th scope="row"><a href="#doubao"><span>豆包工作</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer">本次不能</td><td>能生成待签 PDF，未找到个人 QQ 邮箱发信入口。</td></tr>
-<tr data-entry="cloud"><th scope="row"><a href="#cloud"><span>WorkBuddy<small>云电脑</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer">本次不能</td><td>能读两份文件，没找到个人邮箱发信工具。</td></tr>
-<tr data-entry="workbuddy"><th scope="row"><a href="#workbuddy"><span>WorkBuddy<small>连电脑</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer conditional">有条件<span>未实发</span></td><td>已连 QQ 邮箱，测到双附件预览。仍需核实权限。</td></tr>
-<tr class="divider"><th colspan="3" class="sectionLabel">其他 AI 使用参考 · 未逐一实测</th></tr>
-<tr data-entry="chat"><th scope="row"><a href="#chat"><span>普通聊天<small>如豆包聊天</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer">手动发</td><td>AI 写好邮件，你在邮箱加附件并发送。</td></tr>
-<tr data-entry="agent"><th scope="row"><a href="#agent"><span>个人 Agent<small>含本机助手</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer">看权限</td><td>能用本人邮箱外发多个附件，确认后可代发。</td></tr>
+<thead><tr><th scope="col">你用的 AI</th><th scope="col">关键条件</th><th scope="col">推荐方式</th></tr></thead>
+<tbody class="personalRows">
+<tr data-entry="agent"><th scope="rowgroup" rowspan="2"><a href="#agent"><span>个人 Agent<small>本机或云端</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="condition">已绑本人邮箱，可带多个附件对外发信</td><td class="recommend"><strong>一键复制</strong><span>按提示签字、提供材料，核对邮件后授权发送。</span></td></tr>
+<tr data-entry="agent"><td class="condition">未绑定、权限不足或不确定</td><td class="recommend"><strong>让 AI 拟稿</strong><span>签好后，在自己邮箱加附件发送。</span></td></tr>
+</tbody><tbody>
+<tr data-entry="workbuddy"><th scope="row"><a href="#workbuddy"><span>WorkBuddy<small>连电脑</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="condition">电脑在线，已授权 QQ 邮箱</td><td class="recommend"><strong>选对电脑</strong><span>在「连接器」开启 QQ 邮箱，再粘贴指令。</span></td></tr>
+<tr data-entry="cloud"><th scope="row"><a href="#cloud"><span>WorkBuddy<small>云电脑</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="condition">云端未绑邮箱，或只在电脑端绑定</td><td class="recommend"><strong>云端写函</strong><span>下载后签字，用自己邮箱发。</span></td></tr>
+<tr data-entry="doubao"><th scope="row"><a href="#doubao"><span>豆包工作</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="condition">使用「工作」，未绑定邮箱</td><td class="recommend"><strong>生成待签 PDF</strong><span>本人签字后，在自己邮箱加附件发送。</span></td></tr>
+<tr data-entry="chat"><th scope="row"><a href="#chat"><span>普通聊天<small>如豆包聊天</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="condition">只能对话写稿，没有邮件工具</td><td class="recommend"><strong>复制到文档</strong><span>打印签字，拍清所有页后自己发。</span></td></tr>
 </tbody>
-<tfoot><tr><td colspan="3">12 月 15 日用虚拟资料分步测试，未实际发信。以你的 AI 当前权限为准，先别传证件。</td></tr></tfoot>
+<tfoot><tr><td colspan="3"><b>不确定邮箱有没有绑好？</b> 直接复制，让 AI 检查当前对话的权限。仅在手机登录邮箱并不会自动授权给 AI。先别传证件。</td></tr></tfoot>
 </table></div>
 </div>
 <div id="caseView" hidden>
@@ -561,6 +569,7 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 <ol class="routeSteps">
 <li><h3>先选电脑，打开 QQ 邮箱开关</h3>
 <p>手机 WorkBuddy 新建任务，点顶部设备名，进入「任务运行设置 → 设备」，选择<b>已授权 QQ 邮箱且在线的那台电脑</b>。点「＋ → 连接器」，确认 QQ 邮箱已开启。</p>
+<p>找不到 QQ 邮箱或不想绑定？继续在这个任务里拟函。签好后在自己的邮箱添加附件并发送。</p>
 <div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wbyes" data-caption="手机连接已授权的电脑后，在当前任务的「连接器」内启用 QQ 邮箱。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>QQ 邮箱开关</button></div>
 <details><summary>找不到开关？首次怎么绑定？</summary><div>
 <p>先看设备。实测两台电脑只有一台能看到 QQ 邮箱。选成「云电脑」时，也可能看不到自己电脑的授权。</p>
@@ -598,9 +607,9 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 <div data-case="agent" hidden>
 <ol class="routeSteps">
 <li><h3>粘贴指令，发给自己的 AI</h3><p>将复制的指令发给你的个人 Agent 或本机助手。已安装对应 Skill 时可以直接在技能对话里粘贴。</p></li>
-<li><h3>看发送方式，再回答问题</h3><p>Agent 会检查本任务是否已启用本人邮箱、授权有效、能对外发信并附多个原文件。全部核实才会提示「可由我代发，确认后发送」。有一项未知就按「本人手动发」继续。</p><p>按提示回答真实姓名、房号（选填），说明此前是否已提交。未提交再说实际住址、联系方式和顾虑。可答「留空自己补」。<b>先别传证件。</b></p></li>
+<li><h3>看发送方式，再回答问题</h3><p>助手会核实发件账号、当前任务授权、向指定地址外发和同时附多个原文件的权限。全部核实才会提示「可由我代发，确认后发送」。有一项未知就按「本人手动发」继续。</p><p>按提示回答真实姓名、房号（选填），说明此前是否已提交。未提交再说实际住址、联系方式和顾虑。可答「留空自己补」。<b>先别传证件。</b></p></li>
 <li><h3>拿到整函并亲笔签字</h3><p>能下载待签 PDF 就保存。只给文字时，复制到文档排版打印。</p><p>核对姓名、实际住址、联系方式和意见，补齐留空处。「1 栋四单元」是公示项目位置，别误填成自己家。打印后<b>本人亲签、写日期</b>，拍清或扫描全部页面，存到手机。</p><details><summary>想直接在手机上签字？</summary><div><p>先问<a href="tel:075523335810">罗工 0755-23335810</a>是否接受屏幕签名。确认后在手机「文件」打开 PDF，用「标记」亲手写姓名和日期，保存副本，再打开检查。不要单独发签名图。</p></div></details></li>
-<li><h3>备齐两类材料</h3><p><b>本人手动发</b>　签好后请 AI 给出邮件。用本人邮箱写新邮件，复制收件人、标题和正文，点回形针加上整份签字函和有效身份证明复印件。无需把文件发给 AI。</p><p><b>可由 AI 代发</b>　按提示提供材料，无须自己组装邮件。</p><p>若当前任务确认可代发且你愿意让平台处理材料，按提示在原对话提供签字整函全部页和有效身份证明复印件，由 AI 组装邮件。材料可能被平台留存。看不到实际附件就先停下。</p></li>
+<li><h3>备齐两类材料</h3><p><b>本人手动发</b>　签好后请 AI 给出邮件。用本人邮箱写新邮件，复制收件人、标题和正文，点回形针加上整份签字函和有效身份证明复印件。无需把文件发给 AI。</p><p><b>可由 AI 代发</b>　助手会组装邮件。若你愿意让平台处理材料，按提示在原对话提供签字整函全部页和有效身份证明复印件，由 AI 组装邮件。材料可能被平台留存。看不到实际附件就先停下。</p></li>
 <li><h3>核对后只发一次</h3><p>手动发时，对照下方收件人和标题，检查正文并打开所有附件，确认后本人发送。若交由 AI 代发，请核对本人发件账号、唯一收件人、标题、正文及每份实际附件再明确授权，只发这一封。保存已发送记录并留意退信，结果不明先核实。</p></li>
 </ol></div>
 <section class="mailFacts" aria-labelledby="aiSendTo">
@@ -613,7 +622,7 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 <p><b>附件</b>　本人签字整函（含真名、实际住址和联系方式）及本人有效身份证明复印件。房产证未列为个人必交项，不能替代身份证明。</p>
 <p class="small">只有证件照片或不确定格式，可先问<a href="tel:075523335810">罗工 0755-23335810</a>。发出不代表受理。<a href="#sent">查看已发自查</a></p></section>
 <p class="footnote" id="exampleNote">2026 年 12 月 15 日 iPhone 分步实测，使用虚拟材料。截图展示当时的操作位置，新版指令的首行措辞可能不同。</p>
-<a class="caseReturn" href="#ai">← 返回一键复制和实测表</a></div>
+<a class="caseReturn" href="#ai">← 返回一键复制和推荐方式</a></div>
 </section>
 <section class="panel" id="manual" hidden tabindex="-1">
 <div class="row spread"><h2 id="stageTitle">填写个人信息</h2><button class="plain" id="reset">清空本页</button></div>
@@ -909,7 +918,7 @@ const HOME='https://wym671222-cyber.github.io/tianyaofu-objection-email/';
 
 const [heading,recipient,intro]=TEMPLATE.split('\n\n');
 const core=TEMPLATE.split('\n\n').slice(3,-1).join('\n\n');
-const groupText="【天曜府裙楼拟改酒店｜12 月 23 日反馈截止】\n1 栋四单元裙楼 1 层局部和 2–5 层商业拟改酒店 5 年。公示期为 2026 年 12 月 14 日至 23 日。\n\n邻居指南（含已发自查）\nhttps://wym671222-cyber.github.io/tianyaofu-objection-email/\n若反对，选一种方式即可\n① 自己填表签名，也可打印空白函。\n② 一键复制到自己的 AI 对话。让它先判断由谁发，再按提示回答问题、核对并签字。权限不明就自己发，勿先传证件。点表中 AI 名称可看步骤。\n\n写清意见、真名、住址和联系方式。邮件请附本人签字整函和有效身份证明复印件。证件和签字函勿发群里。也可邮寄。管家通知和 12345 工单不能替代。\n\n部分旧模板邮箱有误，请先核对「已发送」的完整地址、签名、附件和退信。齐全不用重发，错投或漏件先问罗工 0755-23335810。\n正确邮箱 longhglj@pnr.sz.gov.cn\n邮件标题 天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名（换成真名）\n\n官方公示 https://www.szlhq.gov.cn/xxgk/xwzx/tzgg/content/post_13111516.html";
+const groupText="【天曜府裙楼拟改酒店｜12 月 23 日反馈截止】\n1 栋四单元裙楼 1 层局部和 2–5 层商业拟改酒店 5 年。公示期为 2026 年 12 月 14 日至 23 日。\n\n邻居指南（含已发自查）\nhttps://wym671222-cyber.github.io/tianyaofu-objection-email/\n若反对，选一种方式即可\n① 自己填表签名，也可打印空白函。\n② 一键复制到自己的 AI 对话。按助手类型和邮箱状态看推荐方式，点名称看步骤。没绑定也可让 AI 写函，自己签字、加附件并发送。先别传证件。\n\n写清意见、真名、住址和联系方式。邮件请附本人签字整函和有效身份证明复印件。证件和签字函勿发群里。也可邮寄。管家通知和 12345 工单不能替代。\n\n部分旧模板邮箱有误，请先核对「已发送」的完整地址、签名、附件和退信。齐全不用重发，错投或漏件先问罗工 0755-23335810。\n正确邮箱 longhglj@pnr.sz.gov.cn\n邮件标题 天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名（换成真名）\n\n官方公示 https://www.szlhq.gov.cn/xxgk/xwzx/tzgg/content/post_13111516.html";
 const signedName='天曜府-已签异议函.pdf';
 const day=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
 const cnDate=()=>day().split('-').join('/').replace('/','年').replace('/','月')+'日';
@@ -1006,7 +1015,8 @@ $('expandPrompt').onclick=()=>{
 };
 all('#agentTable tr[data-entry]').forEach(tr=>tr.onclick=e=>{
  if(e.target.closest('a')||window.getSelection()?.toString())return;
- tr.querySelector('a').click();
+ const link=tr.querySelector('a')||tr.closest('tbody').querySelector('a');
+ if(link)link.click();
 });
 let photos=[];
 let shown=0;
@@ -1402,11 +1412,11 @@ setInterval(status,60000);
 function route(){
  const requested=location.hash.slice(1)||(location.pathname.endsWith('/assist.html')?'assist':location.pathname.endsWith('/signature-pad.html')?'online':'home');
  const cases={
-  doubao:['豆包工作','本次实测需要本人手动发。豆包能拟函、生成待签 PDF，也能帮你写邮件。'],
-  cloud:['WorkBuddy 云电脑','本次云任务需要本人手动发。能收到文件，未找到个人邮箱外发工具。'],
-  workbuddy:['WorkBuddy 连电脑','已授权 QQ 邮箱的电脑可供 Agent 检查。实测到双附件模拟预览，未实发。本机使用可跳过手机选设备。'],
+  doubao:['豆包工作','没在豆包绑定邮箱也能用。建议让豆包生成待签 PDF，签字后在自己邮箱添加附件。'],
+  cloud:['WorkBuddy 云电脑','先看当前云任务是否连接了本人邮箱。若只在自己电脑上绑定，可以继续用云电脑写函，再用自己的邮箱发。'],
+  workbuddy:['WorkBuddy 连电脑','用手机时先选已授权 QQ 邮箱的在线电脑。在本机使用可跳过选设备，直接检查当前任务里的 QQ 邮箱开关。'],
   chat:['普通聊天助手','仅提供文字对话时，AI 负责写函，你在本人邮箱加附件并发送。以下为通用参考。'],
-  agent:['其他个人 Agent','在自己的助手里操作。先让它查当前任务的权限，再根据首行结论提供材料。以下为通用参考。']
+  agent:['个人 Agent','已绑定本人邮箱就一键复制，跟着对话走。没绑定或不确定也可直接粘贴，让 AI 先写函，自己用邮箱发。']
  };
  const detail=Object.prototype.hasOwnProperty.call(cases,requested);
  const key=detail||requested==='assist'?'ai':requested;
@@ -1443,7 +1453,7 @@ function route(){
  $('paperPanel').hidden=key!=='paper';
  $('manual').hidden=!form;
  $('navBack').href=detail?'#ai':self?'#manual':'#home';
- $('navBack').textContent=detail?'← 一键复制与实测表':self?'← 换一种方式':'← 返回首页';
+ $('navBack').textContent=detail?'← 一键复制与推荐方式':self?'← 换一种方式':'← 返回首页';
  const titles={manual:'自己填表签名',online:'在线填表',paper:'打印纸签',scan:'已有签字函',ai:'复制一句话给 AI'};
  document.title=(sub?(detail?cases[requested][0]+'使用参考':titles[key])+' | ':'')+'天曜府公示异议行动指南';
  if(form){

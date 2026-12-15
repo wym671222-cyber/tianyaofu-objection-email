@@ -18,15 +18,18 @@
 
 ## [复制一句话给 AI](https://wym671222-cyber.github.io/tianyaofu-objection-email/#ai)
 
-**点页面顶部「一键复制」，粘贴到自己的 AI 对话或办理助手，发送一次即可开始。** 无需先选手动或代发，也不用自己判断邮箱是否绑定。首次办理时，AI 应在第一行说明发送方式和原因，再问姓名和房号（选填）。先别传证件，不愿提供的资料可答「留空自己补」。
+**点「一键复制」并粘贴给自己的 AI。** 对照下面的助手类型和邮箱状态看推荐方式，点名称查看对应步骤。首次办理时，助手会核对当前权限，说明由谁发，再问姓名和房号（选填）。不想在对话里写的内容可答「留空自己补」。
 
-| 点名称看步骤 | 能否代发 | 实测或适用范围 |
+| 你用的 AI | 关键条件 | 推荐方式 |
 |---|---|---|
-| [豆包工作](https://wym671222-cyber.github.io/tianyaofu-objection-email/#doubao) | 本次需手动发 | iPhone 上可问答、生成待签 PDF、接收两份虚拟文件。未找到个人 QQ 邮箱多附件外发入口 |
-| [WorkBuddy 云电脑](https://wym671222-cyber.github.io/tianyaofu-objection-email/#cloud) | 本次需手动发 | 可打开待签 PDF、读出两份虚拟文件中的编号。当前云任务无个人 QQ 邮箱发件工具 |
-| [WorkBuddy 连接电脑](https://wym671222-cyber.github.io/tianyaofu-objection-email/#workbuddy) | 权限齐全才可代发 | 手机选已授权 QQ 邮箱的在线电脑后，能看到发信工具。分段实测到双附件离线校验和聊天预览，未实际发信 |
-| [普通聊天助手](https://wym671222-cyber.github.io/tianyaofu-objection-email/#chat) | 只有聊天功能时手动发 | 适合拟函、写邮件和列清单，各产品未逐一实测 |
-| [其他个人 Agent](https://wym671222-cyber.github.io/tianyaofu-objection-email/#agent) | 由当前任务自查 | 需能核实本人发件账号、有效授权、当前启用状态、对外发信和多个原文件附件。无法确认就手动发 |
+| [个人 Agent（本机或云端）](https://wym671222-cyber.github.io/tianyaofu-objection-email/#agent) | 已绑本人邮箱，可带多个附件对外发信 | **一键复制**　按提示签字、提供材料，核对邮件后授权发送。 |
+| [个人 Agent（本机或云端）](https://wym671222-cyber.github.io/tianyaofu-objection-email/#agent) | 未绑定、权限不足或不确定 | **让 AI 拟稿**　签好后，在自己邮箱加附件发送。 |
+| [WorkBuddy（连电脑）](https://wym671222-cyber.github.io/tianyaofu-objection-email/#workbuddy) | 电脑在线，已授权 QQ 邮箱 | **选对电脑**　在「连接器」开启 QQ 邮箱，再粘贴指令。 |
+| [WorkBuddy（云电脑）](https://wym671222-cyber.github.io/tianyaofu-objection-email/#cloud) | 云端未绑邮箱，或只在电脑端绑定 | **云端写函**　下载后签字，用自己邮箱发。 |
+| [豆包工作](https://wym671222-cyber.github.io/tianyaofu-objection-email/#doubao) | 使用「工作」，未绑定邮箱 | **生成待签 PDF**　本人签字后，在自己邮箱加附件发送。 |
+| [普通聊天（如豆包聊天）](https://wym671222-cyber.github.io/tianyaofu-objection-email/#chat) | 只能对话写稿，没有邮件工具 | **复制到文档**　打印签字，拍清所有页后自己发。 |
+
+不确定邮箱有没有绑好时，直接复制，让 AI 检查当前对话的权限。仅在手机登录邮箱并不会自动授权给 AI。先别传证件。
 
 **看到「本人手动发」**　让 AI 写完整函和邮件，签字后在本人邮箱添加两类材料。不用把签字函或证件发给 AI。
 
