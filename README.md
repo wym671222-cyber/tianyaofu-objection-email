@@ -18,28 +18,21 @@
 
 ## [复制一句话给 AI](https://wym671222-cyber.github.io/tianyaofu-objection-email/#ai)
 
-**只有手机，建议让 AI 写函，自己用邮箱发。** 已在电脑上授权 QQ 邮箱的 WorkBuddy 用户，可以先检查当前任务能否代发。两种情况都在自己的 AI 对话中回答问题，网页无需填写资料或上传文件。可以答「留空自己补」，签名前再补齐。
+**点页面顶部「一键复制」，粘贴到自己的 AI 对话或办理助手，发送一次即可开始。** 无需先选手动或代发，也不用自己判断邮箱是否绑定。首次办理时，AI 应在第一行说明发送方式和原因，再问姓名和房号（选填）。先别传证件，不愿提供的资料可答「留空自己补」。
 
-### [通用做法 · 豆包工作或 WorkBuddy 云电脑起草，自己发](https://wym671222-cyber.github.io/tianyaofu-objection-email/#doubao)
+| 点名称看步骤 | 能否代发 | 实测或适用范围 |
+|---|---|---|
+| [豆包工作](https://wym671222-cyber.github.io/tianyaofu-objection-email/#doubao) | 本次需手动发 | iPhone 上可问答、生成待签 PDF、接收两份虚拟文件。未找到个人 QQ 邮箱多附件外发入口 |
+| [WorkBuddy 云电脑](https://wym671222-cyber.github.io/tianyaofu-objection-email/#cloud) | 本次需手动发 | 可打开待签 PDF、读出两份虚拟文件中的编号。当前云任务无个人 QQ 邮箱发件工具 |
+| [WorkBuddy 连接电脑](https://wym671222-cyber.github.io/tianyaofu-objection-email/#workbuddy) | 权限齐全才可代发 | 手机选已授权 QQ 邮箱的在线电脑后，能看到发信工具。分段实测到双附件离线校验和聊天预览，未实际发信 |
+| [普通聊天助手](https://wym671222-cyber.github.io/tianyaofu-objection-email/#chat) | 只有聊天功能时手动发 | 适合拟函、写邮件和列清单，各产品未逐一实测 |
+| [其他个人 Agent](https://wym671222-cyber.github.io/tianyaofu-objection-email/#agent) | 由当前任务自查 | 需能核实本人发件账号、有效授权、当前启用状态、对外发信和多个原文件附件。无法确认就手动发 |
 
-1. **复制指令。** 在[AI 指南](https://wym671222-cyber.github.io/tianyaofu-objection-email/#ai)点「一键复制」。豆包选「工作」，或在 WorkBuddy 云电脑新建任务，粘贴发送。
-2. **回答问题。** 先答真实姓名和天曜府房号（选填），再确认此前是否已提交。未提交才继续答实际住址、联系方式、具体顾虑。问到邮箱时答「自己发」。先别传证件。
-3. **核对整函，亲笔签名。** 打开对话里的待签 PDF。WorkBuddy 只给路径时，点右上角「⋯ → 全部产物」找文件。没有 PDF 就让 AI 给出完整正文，复制到文档。检查项目的“1 栋四单元”有没有被误填成自己的楼栋，只保留认可的内容。打印后补齐资料、本人签名并写日期，扫描或拍清全部页面。
-4. **回原对话说「已签，我自己发，请给我收件人、主题、正文和附件清单」。** 到本人邮箱新建邮件，复制文字，点回形针添加签字整函和本人有效身份证明复印件。证件和签字函不用传给 AI。
-5. **核对后只发一次。** 对照下方[收件人和标题](#发给谁)，核对发件账号、正文，逐份打开实际附件。保留已发送记录，留意退信。投递结果不明时先核实。
+**看到「本人手动发」**　让 AI 写完整函和邮件，签字后在本人邮箱添加两类材料。不用把签字函或证件发给 AI。
 
-**iPhone 实测**　豆包工作和 WorkBuddy 云电脑均可问答、生成待签 PDF。[查看云电脑操作图解](https://wym671222-cyber.github.io/tianyaofu-objection-email/#cloud)。在虚拟材料测试中，两者都能接收两份 PDF。本次测试的[豆包工作](https://www.doubao.com/legal/DoubaoAgentModeNotice)和 [WorkBuddy 云电脑](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Cloud-Computer)均未找到能用个人 QQ 邮箱带多份附件外发的入口。只用普通聊天助手时，也可照这个方法取得整函文字和邮件文案。
+**看到「可由我代发，确认后发送」**　核对整函，补齐个人资料，打印后本人亲签并写日期。愿意让平台处理材料时，按提示提供签字整函全部页和有效身份证明复印件。核对最终发件账号、唯一收件人、主题、正文和实际附件，确认无误才明确授权发一次。可随时改为自己发。
 
-### [进阶做法 · 手机 WorkBuddy 连接已授权 QQ 邮箱的电脑](https://wym671222-cyber.github.io/tianyaofu-objection-email/#workbuddy)
-
-1. **先选电脑。** 手机新建任务，点顶部设备名，进入「任务运行设置 → 设备」，选已授权 QQ 邮箱且在线的那台电脑。点「＋ → 连接器」，确认 QQ 邮箱开关已打开。两台电脑的连接器可能不同。[手机连接电脑说明](https://www.workbuddy.cn/docs/workbuddyapp/features/Multidevice)
-2. **粘贴同一条指令。** 先回答姓名、房号（选填）及是否提交过，再按提示给出住址、联系方式和顾虑。说明想用本人的 QQ 邮箱。让 AI 核实发件账号，确认能发到外部邮箱、能在同一封邮件里附多份原文件。只显示“已连接”还不够。任一项不明确，就答「自己发」，继续在原对话拟函。
-3. **本人核对并签好整函。** 下载待签 PDF，核对并补齐资料，打印后亲签、写日期，拍清或扫描所有页。回原对话说「已签」。只有确认能代发且你愿意让平台处理材料时，才点「＋ → 添加文件 → 手机文件」，选签字整函所有页和有效身份证明复印件。看清文件卡片再发给 AI。[手机添加文件说明](https://www.workbuddy.cn/docs/workbuddyapp/features/Attachments-and-Skills)
-4. **看邮件预览。** 核对本人发件账号、唯一收件人、标题、正文及各份实际附件。聊天里有文件，邮件里仍可能漏附。缺件就先补齐。只有全部无误才明确授权发送这封邮件一次。若结果不明，先查已发送记录，不重复提交。
-
-**第一次连接 QQ 邮箱**　电脑端打开「专家·技能·连接器 → 连接器 → QQ 邮箱 → ＋」，用 QQ 邮箱 App 扫码。本人核对账号和授权范围，愿意授权再确认，按提示回到 WorkBuddy。只在[官方授权界面](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector)操作，不在聊天里给密码、授权码或验证码。[助手自己的邮箱](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Mailbox)不能替代本人邮箱。
-
-**实测停在发送前**　iPhone 连接已授权的 Mac 后，任务可见 QQ 邮箱发信工具。用两份虚拟 PDF 分段演练，追加校验指令后，两份文件按附件格式离线打包、还原，内容一致，聊天预览列出了两份文件。没有创建真实邮件草稿或发信，也未验证账号实际外发权限、大小上限和投递结果。其他个人 Agent 也要在当前任务逐项核实。
+实际能力取决于当前账号和任务。测试使用两份虚拟 PDF 及追加校验指令，未创建真实邮件草稿，未验证账号实际外发权限、附件大小上限或投递结果。任何时候都不要在聊天里给密码、授权码或验证码。
 
 [完整提示词](./prompts/一句话提示词.txt)　·　[执行指引](./SKILL.md)　·　[八项意见和三项请求](./templates/objection-letter.md)
 

@@ -326,17 +326,71 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 .cmd .row button{padding:6px 12px}
 }
 @media(max-width:370px){.navline{font-size:12px}.method em{display:none}.navline a{font-size:14px}.routeSteps li{padding-left:37px}}
-#ai .choicesAI{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;margin:14px 0 10px;border-radius:15px;background:#e5ede7;gap:3px}
-#ai .choicesAI a{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.5;border-radius:11px;text-decoration:none;text-align:center;min-height:62px;color:#36594e;padding:7px 1px;font-weight:650;font-size:16px}
-#ai .choicesAI small{color:inherit;font-size:14px;line-height:1.5;font-weight:450}
-#ai .choicesAI [aria-current]{background:var(--pine);color:white}
-#ai .choicesAI a:not([aria-current]):hover{background:#ffffffab}
-#ai .caseLead{line-height:1.6;color:#2c5047;font-size:15px;margin:10px 0 14px}
-#ai .caseLead b{color:var(--pine)}
-#ai .cmd{margin:12px 0 20px}
-#ai #fullPrompt:not(.long){max-height:108px}
-#ai .aiHeadline{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
-#ai .aiHeadline a{font-size:14px}
+
+#ai .cmd{margin:0 0 22px;border:1px solid #bdcec4}
+#ai .cmd h1{font-size:clamp(19px,3.2vw,25px);line-height:1.3}
+#ai .cmd .row{gap:4px;padding:13px 18px;flex-wrap:nowrap}
+#ai #copyTask{min-height:47px;font-size:16px;gap:6px;white-space:nowrap;padding:10px 17px}
+#ai #copyTask svg{width:18px;height:18px}
+#ai .cmd #fullPrompt{mask-image:none;padding:12px 18px 0;overflow:visible;max-height:none;line-height:1.65;color:var(--ink)}
+#ai .cmd #fullPrompt:not(.long) .moreText{display:none}
+#ai #expandPrompt{border:0;justify-content:flex-start;width:auto;min-height:42px;padding:6px 18px 10px;font-weight:550}
+#ai #expandPrompt:hover{text-decoration:underline}
+#ai .periodCopy{margin-bottom:12px}
+#ai .results{margin-bottom:4px;font-size:21px}
+#ai .results+p{font-size:14px;color:var(--sub);margin:2px 0 12px}
+#ai .tableFrame{background:#fff;border-radius:15px;border:1px solid #d4e0d8;overflow:hidden}
+#agentTable{width:100%;border-collapse:separate;border-spacing:0;text-align:left;table-layout:fixed;line-height:1.5;font-size:16px}
+#agentTable col:first-child{width:29%}
+#agentTable col:nth-child(2){width:22%}
+#agentTable th,#agentTable td{padding:14px 16px;vertical-align:middle;border-bottom:1px solid var(--edge);text-align:left;overflow-wrap:anywhere}
+#agentTable thead th,#agentTable th.sectionLabel{background:#e8efea;font-size:14px;line-height:1.4;color:#375b51;padding:10px 16px;font-weight:600}
+#agentTable th.sectionLabel{background:#f3f5f3;color:var(--sub);font-weight:500}
+#agentTable td{color:#39564f}
+#agentTable tr[data-entry]{cursor:pointer}
+#agentTable tr[data-entry]:hover,#agentTable tr[data-entry]:focus-within{background:#f1f7f3}
+#agentTable tr:last-child:not(.divider)>:is(th,td){border-bottom:0}
+#agentTable th a{display:flex;align-items:center;justify-content:space-between;gap:3px;line-height:1.42;min-height:44px;text-decoration:none;font-weight:650}
+#agentTable th a small{display:block;font-size:.95em;font-weight:500;color:inherit}
+#agentTable th a svg{height:16px;width:16px;flex:none;color:#548478}
+#agentTable .answer{font-weight:650;color:#2e5148;line-height:1.4}
+#agentTable .conditional{color:#904717}
+#agentTable .conditional span{display:block;font-size:13px;font-weight:500}
+#agentTable tfoot td{background:#f7faf7;color:#48635b;font-size:14px;padding:11px 16px;border-top:1px solid var(--edge)}
+#ai #caseHeading{font-size:clamp(23px,4vw,31px)}
+#ai .caseIntro{font-size:15px;color:var(--sub);margin:8px 0}
+#ai .caseReturn{font-weight:600;display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0}
+@media(max-width:650px){
+ #ai .cmd .row{padding:10px 12px}
+ #ai .cmd #fullPrompt{padding:10px 13px 0;font-size:15px}
+ #ai #expandPrompt{padding-left:13px}
+ #ai #copyTask{font-size:15px;padding:9px 12px;min-height:44px}
+ #agentTable{font-size:14px}
+ #agentTable col:first-child{width:34%}
+ #agentTable col:nth-child(2){width:23%}
+ #agentTable th,#agentTable td{padding:10px 5px}
+ #agentTable th:first-child{padding-left:11px}
+ #agentTable td:last-child{padding-right:10px}
+ #agentTable thead th,#agentTable th.sectionLabel{padding:9px 5px;font-size:13px}
+ #agentTable thead th:first-child,#agentTable th.sectionLabel{padding-left:11px}
+ #agentTable th a svg{width:13px}
+ #agentTable tfoot td{font-size:13px;padding:10px 11px}
+ #agentTable .conditional span{font-size:12px}
+ #ai .results{font-size:19px}
+ #ai .results+p{font-size:13px}
+}
+@media(max-width:375px){
+ #ai .cmd h1{font-size:17px}
+ #ai #copyTask{font-size:14px;padding:9px}
+ #ai #copyTask svg{display:none}
+ #agentTable{font-size:13px}
+ #agentTable th:first-child,#agentTable thead th:first-child,#agentTable th.sectionLabel{padding-left:8px}
+ #agentTable th a{gap:1px;font-size:12.5px}
+ #agentTable th a svg{width:10px}
+ #agentTable th,#agentTable td{padding:9px 3px}
+ #agentTable thead th{padding:8px 3px;font-size:12px}
+}
+
 #ai .routeSteps{margin:0 0 12px}
 #ai .routeSteps li:last-child{border:0;padding-bottom:7px}
 #ai .routeSteps b{color:var(--ink)}
@@ -349,8 +403,7 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 #demoPicture.zoom img.wbClip{width:155%;max-width:none}
 #demoPicture img.wbClip{border-radius:5px}
 #ai .footnote{font-size:14px;color:var(--sub);margin:16px 0 0}
-@media(max-width:600px){#ai .choicesAI a{font-size:14px}#ai .choicesAI small{font-size:13px}#ai .mailFacts{padding:14px}#ai #fullPrompt:not(.long){max-height:91px}#ai .sub{font-size:15px}}
-@media(max-width:365px){#ai .choicesAI a{font-size:13px}#ai .choicesAI small{font-size:12px}#ai .aiHeadline h2{font-size:18px}}
+
 
 </style>
 </head>
@@ -394,7 +447,7 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 <p class="sub">以下两种方式选一种。都要准备本人签字的整封意见函和有效身份证明复印件。</p>
 <div class="paths">
 <a class="path" id="byHand" href="#manual" target="_blank" rel="noopener"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1ZM17 4l3 3"/></svg></i><span>自己填表签名<small>网页自动生成，或打印后亲签</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-<a class="path ghost" id="byAI" href="#ai" target="_blank" rel="noopener"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM19 2v6m-3-3h6m-2 12v5m-2.5-2.5h5"/></svg></i><span>复制一句话给 AI<small>豆包或 WorkBuddy 帮写，你来发</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a class="path ghost" id="byAI" href="#ai" target="_blank" rel="noopener"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM19 2v6m-3-3h6m-2 12v5m-2.5-2.5h5"/></svg></i><span>复制一句话给 AI<small>AI 先判断能否代发，再帮你办</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </div>
 <details id="sent"><summary><span>已发请自查，部分旧稿邮箱有误<b id="officialEmail">longhglj@pnr.sz.gov.cn</b></span></summary><div>
 <p class="tip">打开自己邮箱的「已发送」，展开收件人看完整地址。无需粘贴邮件、截图或提供证件。</p>
@@ -442,59 +495,68 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 <div class="contactBox"><b>邮寄纸质材料</b><p id="postInfo">深圳市龙华区龙华街道清湖路壹点规划馆，罗工收，0755-23335810。信封请注明「天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见」。</p><button class="plain" data-copy="postInfo">复制邮寄信息</button><p class="small">公示期内寄出，以邮戳为准。留存寄件凭证。</p></div></li>
 </ol></section>
 <section class="subpage" id="ai" hidden>
-<h1>复制一句话给 AI</h1>
-<p class="sub">选你正在用的 AI。复制后在自己的对话里办理，不用回网页填资料。<a href="#sent">发过了？先自查</a></p>
-<nav class="choicesAI" aria-label="选择 AI 操作示例">
-<a href="#doubao" data-choice="doubao">豆包工作<small>手机首选</small></a>
-<a href="#cloud" data-choice="cloud">WorkBuddy<small>用云电脑</small></a>
-<a href="#workbuddy" data-choice="workbuddy">WorkBuddy<small>连自己的电脑</small></a>
-</nav>
-<div aria-live="polite" aria-atomic="true">
-<p class="caseLead" data-intro="doubao"><b>推荐自己发邮件。</b>豆包写函，你签字，在本人邮箱加附件。不用绑定邮箱，不用给豆包传证件。</p>
-<p class="caseLead" data-intro="cloud" hidden><b>云电脑写函，自己发邮件。</b>实测能取回待签 PDF。签好后在本人邮箱添加整函和证件，不用上传到云电脑。</p>
-<p class="caseLead" data-intro="workbuddy" hidden><b>先选已连 QQ 邮箱的电脑。</b>实测到两份模拟附件的预览。权限不明或不想上传，就自己发邮件。</p>
-</div>
 <p class="notice periodCopy" hidden></p>
-<div class="cmd"><div class="row spread"><b>反对意见提示词</b><button id="copyTask" data-copy="fullPrompt">一键复制</button></div>
-<pre id="fullPrompt" tabindex="0">我反对天曜府1栋四单元裙楼1层局部及2至5层（5360.09平方米）由商业改为旅馆业（酒店）5年。请全程在这条对话带我办理，不要给链接、另建网页或让我跳转填表。已发过或不确定就只自查，不重发。北京时间2026年12月14日至23日以外或日期不明，只给空白稿，不收资料、不发送。首次办理请先只问「你的真实姓名？天曜府几栋几单元几房（选填）？」提醒可答“留空自己补”，先别传证件。公示的1栋四单元仅指项目，绝不要拿它补我的楼栋、房号或住址。资料只照我说的写，不推断身份，缺项留空，房号可省。下一轮先确认我此前是否已提交，不能凭本次没发送就认定没提交。未提交再分轮问实际住址、联系方式、具体意见、本人邮箱类型和本任务是否已绑定。
+<div id="aiHub">
+<div class="cmd">
+<div class="row spread"><h1>复制一句话给 AI</h1><button type="button" id="copyTask" data-copy="fullPrompt"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="2.7"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>一键复制</button></div>
+<pre id="fullPrompt" tabindex="0">请帮我办理天曜府公示异议，先判断该由我手动发邮件，还是你能用我的邮箱代发。<span class="moreText">
+有 tianyaofu-objection-email 技能就调用，没有就按下文做，无需安装。不要让我选流程、查绑定、另开网页填表或再复制指令。已提交或投递不明时，只指导我自己核对记录，不查邮箱、不收资料、不重发。未提交但不在北京时间 2026 年 12 月 14 至 23 日公示期内或日期不明，只给空白稿，不收资料、不发信。
 
-检查本任务是否有本人邮箱外发和多附件权限。能连接就告诉我从哪个官方入口授权、如何在本任务启用，不索要密码、授权码或验证码。不能代发也继续。按我的意见起草致深圳市规划和自然资源局龙华管理局的完整异议函，建议核查业主同意、公共空间、停车、消防与隐私，提出暂缓办理、公开依据和反馈结果的请求。核对后直接在这里给待签 PDF，不能生成才给可复制全文，留日期和签名位。不要只给云端路径。让我本人补齐、打印亲签并拍清全部页，禁止代签。等我回复“已签”再继续。
+公示期内首次办理，先只读检查本任务能否确认我的发件账号、授权有效且已启用、可向下方唯一收件地址外发、能把我指定的多个原文件附在同一封邮件里。不搜文件、不读邮件、不试发。回复首行直接给结论和一句原因。全部证实才说「可由我代发，确认后发送」，任一缺失、未知或我不愿上传就说「本人手动发」，并继续帮我拟函。仅绑定邮箱或聊天能收文件不够。不索要密码、授权码或验证码。若我主动要求绑定，指导走官方授权，完成后重新判断。
 
-确认本人账号能外发多个真实附件且我同意平台处理材料后，指导我在本对话用「＋ → 文件」或「＋ → 相册」添加签字整函和本人有效身份证明复印件。按两类材料逐件核对，不猜文件数量，不重复加证件。房产证仅我自愿才另附。缺件就停下告诉我。若权限不明、不能代发或我不愿上传，继续给出邮件，在本人邮箱引导我添加两类附件，不收证件。预览发件账号、唯一收件人 longhglj@pnr.sz.gov.cn 、主题“天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名”（保留加号，换真名）、正文及实际附件。聊天上传不等于已附邮件。仅限公示期内，材料齐全且我看完预览后明确授权才用本人邮箱发一次，不试发。若为模拟，只用虚拟资料，禁止登录、绑定、创建真实草稿或发送。</pre><button id="expandPrompt" aria-expanded="false" aria-controls="fullPrompt">展开完整提示词 ↓</button></div>
-<div class="aiHeadline"><h2 id="caseHeading">豆包工作 · 5 步</h2><a href="#platforms" id="seePlatforms">其他 AI 怎么用？</a></div>
+仅限公示期内首次办理，首轮给完结论只问真实姓名和几栋几单元几房（房号选填），可答「留空自己补」，先别传证件。下一轮确认此前是否提交。未提交再分轮问实际住址、联系方式和意见，不猜身份、楼栋或住址。我反对天曜府1栋四单元裙楼1层局部及2至5层共5360.09平方米由商业改为旅馆业（酒店）5年。可建议核查业主同意、公共空间、停车、消防和隐私，按我认可的理由起草致深圳市规划和自然资源局龙华管理局的整函，请求暂缓、公开依据并反馈。在对话给可下载的待签 PDF 或完整正文，让我核对补齐、本人打印签名写日期并拍清全部页，禁止代签。
+
+请直接写好邮件。唯一收件人 longhglj@pnr.sz.gov.cn ，标题「天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名」，保留加号换真名。两类附件为本人签字整函和有效身份证明复印件，房产证非必交。手动发时不收文件，给可复制邮件，教我在本人邮箱添加两类附件并发送。代发前复查日期和权限，先征得我同意让平台处理材料，再在原对话提示我提供这两类文件，自动整理附件，逐项核实实际附入的原文件，缺件就停。预览发件账号、收件人、标题、正文和实际附件清单，只有我核对后明确授权才在公示期内发送一次。发送时复查权限，结果不明不重试。模拟时只用虚拟资料，严禁登录、绑定、查询真实账号、建立真实草稿或发送。</span></pre>
+<button id="expandPrompt" aria-expanded="false" aria-controls="fullPrompt">展开完整指令 ↓</button></div>
+<h2 class="results" id="resultTitle">哪些 AI 能代发邮件？</h2>
+<p id="resultHelp">粘贴给 AI 即可开始。点名称看步骤。</p>
+<div class="tableFrame"><table id="agentTable" aria-labelledby="resultTitle" aria-describedby="resultHelp">
+<colgroup><col><col><col></colgroup>
+<thead><tr class="divider"><th scope="col">AI 助手</th><th scope="col">能否代发</th><th scope="col">iPhone 实测</th></tr></thead>
+<tbody>
+<tr data-entry="doubao"><th scope="row"><a href="#doubao"><span>豆包工作</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer">本次不能</td><td>能生成待签 PDF，未找到个人 QQ 邮箱发信入口。</td></tr>
+<tr data-entry="cloud"><th scope="row"><a href="#cloud"><span>WorkBuddy<small>云电脑</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer">本次不能</td><td>能读两份文件，没找到个人邮箱发信工具。</td></tr>
+<tr data-entry="workbuddy"><th scope="row"><a href="#workbuddy"><span>WorkBuddy<small>连电脑</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer conditional">有条件<span>未实发</span></td><td>已连 QQ 邮箱，测到双附件预览。仍需核实权限。</td></tr>
+<tr class="divider"><th colspan="3" class="sectionLabel">其他 AI 使用参考 · 未逐一实测</th></tr>
+<tr data-entry="chat"><th scope="row"><a href="#chat"><span>普通聊天<small>如豆包聊天</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer">手动发</td><td>AI 写好邮件，你在邮箱加附件并发送。</td></tr>
+<tr data-entry="agent"><th scope="row"><a href="#agent"><span>个人 Agent<small>含本机助手</small></span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 3 5 5-5 5"/></svg></a></th><td class="answer">看权限</td><td>能用本人邮箱外发多个附件，确认后可代发。</td></tr>
+</tbody>
+<tfoot><tr><td colspan="3">12 月 15 日用虚拟资料分步测试，未实际发信。以你的 AI 当前权限为准，先别传证件。</td></tr></tfoot>
+</table></div>
+</div>
+<div id="caseView" hidden>
+<h1 id="caseHeading"></h1>
+<p class="caseIntro" id="caseIntro"></p>
 <div data-case="doubao" hidden>
 <ol class="routeSteps">
-<li><h3>粘贴指令，回答问题</h3><p>打开豆包，新建对话，选「工作」。把上面的指令粘贴到输入框，发给豆包。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-newwork" data-caption="新会话选「工作」，把指令粘贴到底部输入框。发给豆包时还没有发邮件。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>工作入口</button><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-question" data-caption="演示用虚拟姓名和房号。实际使用时，复制上方中文指令即可。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>首轮提问</button></div><p>先答真实姓名，房号选填。再说明是否已提交。未提交再说实际住址、联系方式和顾虑。不想在对话里填的可答「留空自己补」。<b>先别传证件。</b></p><details><summary>AI 没有问我，怎么办？</summary><div><p>让它继续提问，无法代发也能拟函。</p><button class="plain" data-copy="rescue">复制继续提问指令</button></div></details></li>
-<li><h3>告诉 AI「我自己发」</h3><p>问到邮箱时，回复「我自己发，请继续拟函」。这次 iPhone 的豆包工作里没找到个人 QQ 邮箱外发入口，不必卡在绑定这一步。</p>
-<details><summary>豆包能不能绑定邮箱？</summary><div><p>部分账号有邮箱连接器。点「插件 → 添加插件」或在侧栏「技能・连接器・伙伴」里查找。仅在官方界面授权，不在对话里提供密码、授权码或验证码。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-plugin" data-caption="在「插件」里找添加入口。本次未找到可确认支持本人邮箱外发多个附件的服务。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>查看插件入口</button></div><p>即使能读取邮件，也要另查本人账号的外发和多附件权限。本例用本人邮箱自己发。</p><a href="https://www.doubao.com/legal/DoubaoAgentModeNotice" target="_blank" rel="noreferrer">豆包工作任务说明 ↗</a></div></details></li>
+<li><h3>把指令发给豆包的「工作」对话</h3><p>打开豆包，新建对话，选择「工作」。粘贴刚才复制的完整指令，发给 AI。它会先判断谁来发邮件。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-newwork" data-caption="新会话选「工作」，把指令粘贴到底部输入框。发给豆包时还没有发邮件。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>工作入口</button><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-question" data-caption="演示用虚拟姓名和房号。实际使用时，复制上方中文指令即可。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>首轮提问</button></div></li>
+<li><h3>看首行结论，回答问题</h3><p>本次豆包工作能拟函，没找到个人 QQ 邮箱多附件外发入口。看到「本人手动发」，继续回答即可，无需绑定邮箱。</p><p>按提示回答真实姓名、房号（选填），说明此前是否已提交。未提交再说实际住址、联系方式和顾虑。可答「留空自己补」。<b>先别传证件。</b></p><details><summary>豆包能不能绑定邮箱？</summary><div><p>部分账号有邮箱连接器。点「插件 → 添加插件」或在侧栏「技能・连接器・伙伴」里查找。仅在官方界面授权，不在对话里提供密码、授权码或验证码。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-plugin" data-caption="在「插件」里找添加入口。本次未找到可确认支持本人邮箱外发多个附件的服务。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>查看插件入口</button></div><p>即使能读取邮件，也要另查本人账号的外发和多附件权限。本例用本人邮箱自己发。</p><a href="https://www.doubao.com/legal/DoubaoAgentModeNotice" target="_blank" rel="noreferrer">豆包工作任务说明 ↗</a></div></details></li>
 <li><h3>下载整函，本人签字</h3><p>点对话里的 PDF 卡片下载。只有文字时，回复「请给我可下载的待签 PDF」。若不能生成，复制全文到文档。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-card" data-caption="示例中右侧向下箭头可下载待签文件。核对后本人签字，保留整函所有页。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>待签 PDF 卡片</button></div><p>核对姓名、实际住址、联系方式和意见，补齐留空处。「1 栋四单元」是公示项目位置，别误填成自己家。打印后<b>本人亲签、写日期</b>，拍清或扫描全部页面，存到手机。</p><details><summary>想直接在手机上签字？</summary><div><p>先问<a href="tel:075523335810">罗工 0755-23335810</a>是否接受屏幕签名。确认后在手机「文件」打开 PDF，用「标记」亲手写姓名和日期，保存副本，再打开检查。不要单独发签名图。</p></div></details></li>
-<li><h3>把两类材料加到本人邮件里</h3>
-<p>回原对话说「已签，我自己发」，请 AI 给出邮件内容。打开本人邮箱写新邮件，粘贴收件人、标题和正文。</p>
-<button class="plain" data-copy="afterSign">复制签好后的回复</button>
-<p>点回形针或「添加附件」，选齐<b>本人签字整函（全部页）和有效身份证明复印件</b>。无需把这两类材料发给 AI。</p><details><summary>iPhone 自带「邮件」怎么添账号和附件？</summary><div>
+<li><h3>签好后，按 AI 判断的方式加附件</h3>
+<p><b>本人手动发</b>　签好后请 AI 给出邮件。用本人邮箱写新邮件，复制收件人、标题和正文，点回形针加上整份签字函和有效身份证明复印件。无需把文件发给 AI。</p>
+<details><summary>如果我的 AI 确认能代发呢？</summary><div><p>若当前任务确认可代发且你愿意让平台处理材料，按提示在原对话提供签字整函全部页和有效身份证明复印件，由 AI 组装邮件。材料可能被平台留存。看不到实际附件就先停下。</p><p>核对完整邮件和实际附件后再明确授权发送一次。若已授权，别再自己发。</p></div></details>
+<details><summary>iPhone 自带「邮件」怎么添账号和附件？</summary><div>
 <p>已登录邮箱就直接写新邮件。首次使用可在「设置 → App → 邮件 → 邮件账户 → 添加账户」中按提示登录。这只设置了手机邮件，AI 的邮箱权限要单独确认。</p>
 <p>轻点邮件正文，打开键盘工具栏里的附件菜单，选「附加文件」或照片。分次选齐，逐一打开检查。<a href="https://support.apple.com/zh-cn/102619" target="_blank" rel="noreferrer">添加账户 ↗</a> · <a href="https://support.apple.com/zh-cn/guide/iphone/iph8580f163b/ios" target="_blank" rel="noreferrer">添加附件 ↗</a></p></div></details><details><summary>豆包能读文件，为什么还要手动附？</summary><div><p>点「＋ → 文件 → 上传本地文件」能把文件给豆包看。实测它读到了两份虚拟 PDF，但邮件附件仍需在本人邮箱里选。用下面两张图辨认区别。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-select" data-caption="找到保存目录，选齐文件后点右上角「打开」。本例用纯文字 PDF 代替证件。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>勾选两份文件</button><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-result" data-caption="回到同一条对话，核对两份文件的名称。真实邮件的附件栏还需另外核对。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>核对收到的文件</button></div></div></details></li>
-<li><h3>逐一打开附件，核对后发一次</h3>
-<p>按下方信息查本人发件账号、唯一收件人、标题、正文和附件。确认无误后在邮箱点发送。保留「已发送」记录，留意退信。已发或状态不明先核实。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wrap" data-caption="对话里列出虚拟文件，只是模拟预览。实际发送前须在本人邮箱查看附件。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>模拟邮件预览</button></div></li>
+<li><h3>核对整封邮件，只发一次</h3>
+<p>按下方信息核对发件账号、唯一收件人、标题和正文，逐一打开实际附件。本人手动发时，在邮箱点发送。保留「已发送」记录，留意退信。已发或状态不明先核实。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wrap" data-caption="对话里列出虚拟文件，只是模拟预览。实际发送前须在本人邮箱查看附件。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>模拟邮件预览</button></div></li>
 </ol>
-<p class="small">豆包工作实测能提问、生成待签 PDF。另用两份虚拟 PDF 演示文件选择和对话预览。未登录邮箱、未建真实草稿、未发送。</p>
-</div>
+<p class="small">豆包工作实测能提问、生成待签 PDF。另用两份虚拟 PDF 演示文件选择和对话预览。未登录邮箱、未建真实草稿、未发送。</p></div>
 <div data-case="cloud" hidden>
 <ol class="routeSteps">
-<li><h3>粘贴指令，回答问题</h3><p>打开 WorkBuddy 新任务，确认顶部设备为「云电脑」。把上面的指令粘贴到输入框，发给 AI。</p><p>先答真实姓名，房号选填。再说明是否已提交。未提交再说实际住址、联系方式和顾虑。不想在对话里填的可答「留空自己补」。<b>先别传证件。</b></p><details><summary>AI 没有问我，怎么办？</summary><div><p>让它继续提问，无法代发也能拟函。</p><button class="plain" data-copy="rescue">复制继续提问指令</button></div></details></li>
-<li><h3>告诉 AI「我自己发」</h3><p>问到邮箱时，回复「我自己发，请继续拟函」。这次云电脑读到了两份演示 PDF，但没有找到个人 QQ 邮箱外发工具。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wbcodes" data-caption="云电脑读到了两份虚拟文件，当前任务没有个人 QQ 邮箱外发工具。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>云电脑实测结果</button></div><p class="small">如果电脑已授权 QQ 邮箱，可在新任务中<a href="#workbuddy">查看连接电脑的办法</a>。</p></li>
+<li><h3>把指令发给WorkBuddy 新任务</h3><p>在 WorkBuddy 新建任务，确认顶部设备为「云电脑」。粘贴刚才复制的完整指令，发给 AI。它会先判断谁来发邮件。</p></li>
+<li><h3>看首行结论，回答问题</h3><p>本次云电脑读到了两份演示 PDF，当前任务没有个人 QQ 邮箱发信工具。看到「本人手动发」，继续回答即可，无需绑定邮箱。</p><p>按提示回答真实姓名、房号（选填），说明此前是否已提交。未提交再说实际住址、联系方式和顾虑。可答「留空自己补」。<b>先别传证件。</b></p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wbcodes" data-caption="云电脑读到了两份虚拟文件，当前任务没有个人 QQ 邮箱外发工具。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>云电脑实测结果</button></div><p class="small">手机也能<a href="#workbuddy">连接已授权 QQ 邮箱的电脑</a>，不同设备的权限可能不同。</p></li>
 <li><h3>下载整函，本人签字</h3><p>点开对话里的待签 PDF。只看见文件路径时，点右上角「··· → 全部产物」。仍取不到就让 AI 贴出全文，复制到文档。</p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wbpdf" data-caption="云电脑实测生成两页 PDF。核对完整内容，补齐资料，由本人签名并写日期。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>待签函末页</button></div><p>核对姓名、实际住址、联系方式和意见，补齐留空处。「1 栋四单元」是公示项目位置，别误填成自己家。打印后<b>本人亲签、写日期</b>，拍清或扫描全部页面，存到手机。</p><details><summary>想直接在手机上签字？</summary><div><p>先问<a href="tel:075523335810">罗工 0755-23335810</a>是否接受屏幕签名。确认后在手机「文件」打开 PDF，用「标记」亲手写姓名和日期，保存副本，再打开检查。不要单独发签名图。</p></div></details></li>
-<li><h3>把两类材料加到本人邮件里</h3>
-<p>回原对话说「已签，我自己发」，请 AI 给出邮件内容。打开本人邮箱写新邮件，粘贴收件人、标题和正文。</p>
-<button class="plain" data-copy="afterSign">复制签好后的回复</button>
-<p>点回形针或「添加附件」，选齐<b>本人签字整函（全部页）和有效身份证明复印件</b>。无需把这两类材料发给 AI。</p><details><summary>iPhone 自带「邮件」怎么添账号和附件？</summary><div>
+<li><h3>签好后，按 AI 判断的方式加附件</h3>
+<p><b>本人手动发</b>　签好后请 AI 给出邮件。用本人邮箱写新邮件，复制收件人、标题和正文，点回形针加上整份签字函和有效身份证明复印件。无需把文件发给 AI。</p>
+<details><summary>如果我的 AI 确认能代发呢？</summary><div><p>若当前任务确认可代发且你愿意让平台处理材料，按提示在原对话提供签字整函全部页和有效身份证明复印件，由 AI 组装邮件。材料可能被平台留存。看不到实际附件就先停下。</p><p>核对完整邮件和实际附件后再明确授权发送一次。若已授权，别再自己发。</p></div></details>
+<details><summary>iPhone 自带「邮件」怎么添账号和附件？</summary><div>
 <p>已登录邮箱就直接写新邮件。首次使用可在「设置 → App → 邮件 → 邮件账户 → 添加账户」中按提示登录。这只设置了手机邮件，AI 的邮箱权限要单独确认。</p>
 <p>轻点邮件正文，打开键盘工具栏里的附件菜单，选「附加文件」或照片。分次选齐，逐一打开检查。<a href="https://support.apple.com/zh-cn/102619" target="_blank" rel="noreferrer">添加账户 ↗</a> · <a href="https://support.apple.com/zh-cn/guide/iphone/iph8580f163b/ios" target="_blank" rel="noreferrer">添加附件 ↗</a></p></div></details></li>
-<li><h3>逐一打开附件，核对后发一次</h3>
-<p>按下方信息查本人发件账号、唯一收件人、标题、正文和附件。确认无误后在邮箱点发送。保留「已发送」记录，留意退信。已发或状态不明先核实。</p></li>
+<li><h3>核对整封邮件，只发一次</h3>
+<p>按下方信息核对发件账号、唯一收件人、标题和正文，逐一打开实际附件。本人手动发时，在邮箱点发送。保留「已发送」记录，留意退信。已发或状态不明先核实。</p></li>
 </ol>
-<p class="small">云电脑实测能打开两页待签函，也能读两份演示文件。请在本人邮箱核对附件。未登录邮箱、未建真实草稿、未发送。</p>
-</div>
+<p class="small">云电脑实测能打开两页待签函，也能读两份演示文件。请在本人邮箱核对附件。未登录邮箱、未建真实草稿、未发送。</p></div>
 <div data-case="workbuddy" hidden>
 <ol class="routeSteps">
 <li><h3>先选电脑，打开 QQ 邮箱开关</h3>
@@ -505,26 +567,42 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 <p>首次设置，在电脑端打开「专家·技能·连接器 → 连接器 → QQ 邮箱 → ＋」。用 QQ 邮箱 App 扫码，核对账号和权限，自愿授权后按提示回到 WorkBuddy。看到已连接，再到手机任务打开开关。</p>
 <p>不要把密码、授权码或验证码发给 AI。「我的邮箱」是独立助手邮箱，请用本人的发件账号。</p>
 <p class="small">首次授权步骤来自<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector" target="_blank" rel="noreferrer">官方连接器说明 ↗</a> · <a href="https://www.workbuddy.cn/docs/workbuddyapp/features/Multidevice" target="_blank" rel="noreferrer">手机连接电脑 ↗</a>。实测用的是已有授权。</p></div></details></li>
-<li><h3>粘贴指令，确认能否带附件发信</h3>
-<p>把上方指令发给这个任务，说明想用本人 QQ 邮箱。</p><p>先答真实姓名，房号选填。再说明是否已提交。未提交再说实际住址、联系方式和顾虑。不想在对话里填的可答「留空自己补」。<b>先别传证件。</b></p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wbask" data-caption="实测先问姓名和可选房号，回答时可留空自己补。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>首轮提问</button></div>
-<p>请 AI 核对<b>发件账号、对外发信、同一封邮件附多个原文件</b>。只看到「已连接」还不够。</p>
-<button class="plain" data-copy="probe">复制权限检查指令</button>
-<p class="notice"><b>有一项不确定，或不想上传？</b>在原对话回复「我自己发，请继续拟函」。签好后，直接在本人邮箱添加两类附件。不必换任务。</p><button class="plain" data-copy="afterSign">复制签好后自己发的回复</button><details><summary>AI 没有问我，怎么办？</summary><div><p>让它继续提问，无法代发也能拟函。</p><button class="plain" data-copy="rescue">复制继续提问指令</button></div></details></li>
+<li><h3>粘贴完整指令，看首行判断</h3>
+<p>在当前任务发给 WorkBuddy。它会自查发件账号、授权状态、对外发信和多附件能力。<b>仅显示「已连接」还不能确定可以代发。</b></p>
+<p>按提示回答真实姓名、房号（选填），说明此前是否已提交。未提交再说实际住址、联系方式和顾虑。可答「留空自己补」。<b>先别传证件。</b></p><div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wbask" data-caption="实测先问姓名和可选房号，回答时可留空自己补。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>首轮提问</button></div>
+<p class="notice">若提示「本人手动发」，继续让它写好邮件。签好后在本人邮箱加齐两类附件，无须换任务。若刚完成授权，告诉它「已授权」即可重新检查。</p></li>
 <li><h3>下载整函，亲笔签好再继续</h3>
 <p>点开待签 PDF，或从右上角「··· → 全部产物」查找。取不到就请 AI 给出整函文字，复制到文档。</p><p>核对姓名、实际住址、联系方式和意见，补齐留空处。「1 栋四单元」是公示项目位置，别误填成自己家。打印后<b>本人亲签、写日期</b>，拍清或扫描全部页面，存到手机。</p><details><summary>想直接在手机上签字？</summary><div><p>先问<a href="tel:075523335810">罗工 0755-23335810</a>是否接受屏幕签名。确认后在手机「文件」打开 PDF，用「标记」亲手写姓名和日期，保存副本，再打开检查。不要单独发签名图。</p></div></details></li>
-<li><h3>回到原任务，选齐两类材料</h3>
-<p>回复「已签」。<b>确认本人邮箱能代发，且愿意让平台处理文件</b>，再按下列步骤添加签字整函全部页和有效身份证明复印件。平台可能留存文件。</p>
+<li><h3>按首行结论提供两类材料</h3>
+<p><b>本人手动发</b>　签好后请 AI 给出邮件。用本人邮箱写新邮件，复制收件人、标题和正文，点回形针加上整份签字函和有效身份证明复印件。无需把文件发给 AI。</p>
+<p><b>可由 AI 代发</b>　签好后，确认同意平台处理文件，再按提示把签字整函全部页和有效身份证明复印件交给当前任务。文件可能被平台留存。</p>
 <p class="filePath">＋ → 添加文件 → 手机文件 → 选中文件 → 打开</p>
 <p>照片可点「＋ → 照片 / 视频」。看清文件卡片，再交给 AI 核对。文件数按实际页数和格式确定。</p>
 <div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wbattached" data-caption="选完后先查文件卡片。此时两份演示文件只在对话输入框中。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>两份文件卡片</button><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wbdecoded" data-caption="追加校验指令后，任务在本地按 QQ 邮箱要求整理两份虚拟 PDF，未调用邮箱。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>两份附件核对</button></div>
 <p>聊天里看到文件，仍要核实邮件实际附了哪些原件。缺少材料或只看到链接就先停下。</p>
-<button class="plain" data-copy="fileCheck">复制附件核对指令</button></li>
-<li><h3>看完整预览，最后由你决定</h3>
-<p>对照下方信息核对发件账号、唯一收件人、标题、正文及每份实际附件。全部准确且仍在公示期内，才明确授权发送这一封。无法确认附件就改用本人邮箱。</p>
+</li>
+<li><h3>看完整预览，确认后只发一次</h3>
+<p>核对本人发件账号、唯一收件人、标题、正文和实际附件。手动发就在本人邮箱点发送。代发时，由 AI 备好邮件，等你看完预览并明确授权后才发。</p>
 <div class="shots"><button class="shot" type="button" aria-haspopup="dialog" data-preview="snap-wbpreview" data-caption="虚拟资料的聊天预览。未建真实草稿、未发送。正式标题需换成本人真名。"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2"/><path d="m2 14 4-4 4 4 3-3 5 4"/><circle cx="13" cy="7.5" r="1.5"/></svg>发送前模拟预览</button></div>
 <p>授权后先看本人邮箱的「已发送」和退信。状态不明先核实，别再发一次。</p></li>
 </ol>
 <p class="small"><b>本次只测到模拟预览。</b>手机连接已有授权的 Mac，追加核对指令后，任务按 QQ 邮箱附件格式整理并还原两份虚拟 PDF，内容一致。未建真实草稿，未实发。账号实际外发权限、附件大小限制和投递结果仍需核实。</p></div>
+<div data-case="chat" hidden>
+<ol class="routeSteps">
+<li><h3>粘贴指令，发给自己的 AI</h3><p>把完整指令发到豆包普通聊天或其他文字助手的私聊里。</p></li>
+<li><h3>看发送方式，再回答问题</h3><p>只有聊天能力时应提示「本人手动发」。可以让它写整函和邮件，不用开通邮箱权限，也不用上传材料。</p><p>按提示回答真实姓名、房号（选填），说明此前是否已提交。未提交再说实际住址、联系方式和顾虑。可答「留空自己补」。<b>先别传证件。</b></p></li>
+<li><h3>拿到整函并亲笔签字</h3><p>能下载待签 PDF 就保存。只给文字时，复制到文档排版打印。</p><p>核对姓名、实际住址、联系方式和意见，补齐留空处。「1 栋四单元」是公示项目位置，别误填成自己家。打印后<b>本人亲签、写日期</b>，拍清或扫描全部页面，存到手机。</p><details><summary>想直接在手机上签字？</summary><div><p>先问<a href="tel:075523335810">罗工 0755-23335810</a>是否接受屏幕签名。确认后在手机「文件」打开 PDF，用「标记」亲手写姓名和日期，保存副本，再打开检查。不要单独发签名图。</p></div></details></li>
+<li><h3>备齐两类材料</h3><p><b>本人手动发</b>　签好后请 AI 给出邮件。用本人邮箱写新邮件，复制收件人、标题和正文，点回形针加上整份签字函和有效身份证明复印件。无需把文件发给 AI。</p></li>
+<li><h3>核对后只发一次</h3><p>手动发时，对照下方收件人和标题，检查正文并打开所有附件，确认后本人发送。保存已发送记录并留意退信，结果不明先核实。</p></li>
+</ol></div>
+<div data-case="agent" hidden>
+<ol class="routeSteps">
+<li><h3>粘贴指令，发给自己的 AI</h3><p>将复制的指令发给你的个人 Agent 或本机助手。已安装对应 Skill 时可以直接在技能对话里粘贴。</p></li>
+<li><h3>看发送方式，再回答问题</h3><p>Agent 会检查本任务是否已启用本人邮箱、授权有效、能对外发信并附多个原文件。全部核实才会提示「可由我代发，确认后发送」。有一项未知就按「本人手动发」继续。</p><p>按提示回答真实姓名、房号（选填），说明此前是否已提交。未提交再说实际住址、联系方式和顾虑。可答「留空自己补」。<b>先别传证件。</b></p></li>
+<li><h3>拿到整函并亲笔签字</h3><p>能下载待签 PDF 就保存。只给文字时，复制到文档排版打印。</p><p>核对姓名、实际住址、联系方式和意见，补齐留空处。「1 栋四单元」是公示项目位置，别误填成自己家。打印后<b>本人亲签、写日期</b>，拍清或扫描全部页面，存到手机。</p><details><summary>想直接在手机上签字？</summary><div><p>先问<a href="tel:075523335810">罗工 0755-23335810</a>是否接受屏幕签名。确认后在手机「文件」打开 PDF，用「标记」亲手写姓名和日期，保存副本，再打开检查。不要单独发签名图。</p></div></details></li>
+<li><h3>备齐两类材料</h3><p><b>本人手动发</b>　签好后请 AI 给出邮件。用本人邮箱写新邮件，复制收件人、标题和正文，点回形针加上整份签字函和有效身份证明复印件。无需把文件发给 AI。</p><p><b>可由 AI 代发</b>　按提示提供材料，无须自己组装邮件。</p><p>若当前任务确认可代发且你愿意让平台处理材料，按提示在原对话提供签字整函全部页和有效身份证明复印件，由 AI 组装邮件。材料可能被平台留存。看不到实际附件就先停下。</p></li>
+<li><h3>核对后只发一次</h3><p>手动发时，对照下方收件人和标题，检查正文并打开所有附件，确认后本人发送。若交由 AI 代发，请核对本人发件账号、唯一收件人、标题、正文及每份实际附件再明确授权，只发这一封。保存已发送记录并留意退信，结果不明先核实。</p></li>
+</ol></div>
 <section class="mailFacts" aria-labelledby="aiSendTo">
 <h2 id="aiSendTo">发送前，照这里核对</h2>
 <p class="small">唯一收件邮箱 · 请逐字核对</p>
@@ -534,21 +612,8 @@ a.path:hover,.method:hover{box-shadow:0 5px 16px #073e2c14;border-color:#7cab94}
 <button class="plain" data-copy="aiSubject">复制标题模板</button>
 <p><b>附件</b>　本人签字整函（含真名、实际住址和联系方式）及本人有效身份证明复印件。房产证未列为个人必交项，不能替代身份证明。</p>
 <p class="small">只有证件照片或不确定格式，可先问<a href="tel:075523335810">罗工 0755-23335810</a>。发出不代表受理。<a href="#sent">查看已发自查</a></p></section>
-<details id="platforms"><summary>普通聊天、个人 Agent 和本机版怎么用？</summary><div>
-<p><b>豆包普通聊天等</b>　可以逐轮问答、改稿、给出清单。没有 PDF 就复制到文档，打印亲签，在本人邮箱加附件并发送。</p>
-<p><b>本机 WorkBuddy</b>　直接在该电脑检查「＋ → 连接器」，不用选手机设备。<a href="#workbuddy">看 QQ 邮箱示例</a>。</p>
-<p><b>其他个人 Agent</b>　先查本人账号、对外发信、多附件权限。不能确认就只用 AI 写函，按本人邮箱方式发送。不要在聊天里提供密码或验证码。</p>
-</div></details>
-<details><summary>对话卡住了？复制补充指令</summary><div>
-<pre id="rescue">请留在这条对话，按前面指令逐轮问我，先问姓名和可选房号，等我回答。不能代发也请继续帮我拟整函、本人签字、在本人邮箱加附件。无需网页。已提交或投递不明只自查。</pre>
-<button class="plain" data-copy="rescue">复制继续提问指令</button>
-<pre id="afterSign">已签，我自己发。请直接在这里给我收件人、需替换真名的邮件标题、正文和附件清单，逐步教我在本人邮箱加齐附件。不收文件、不代发。已提交或投递不明就只自查。</pre>
-<button class="plain" data-copy="afterSign">复制签好后的回复</button>
-<pre id="probe">请先只核实本任务能否使用我本人的发件账号、对外发信、同封邮件附多个原文件。逐项说清已确认和未知项，不能仅凭已连接就推断可以发送。没有权限就继续拟函，我自己发。不读邮件、不索要密码或验证码、不建草稿、不试发。</pre>
-<button class="plain" data-copy="probe">复制权限检查指令</button>
-<pre id="fileCheck">只核对我在本次对话明确选定的文件。请区分聊天收到的文件和准备附入邮件的原件，按签字整函、本人有效身份证明复印件两类列出文件名和大小，不复述证件号码。不齐或不能确认就提示我。给出发送前预览，不建草稿、不发送。</pre>
-<button class="plain" data-copy="fileCheck">复制附件核对指令</button></div></details>
-<p class="footnote">2026 年 12 月 15 日 iPhone 分步演示，截图仅用虚拟材料。不同账号、设备和版本的入口可能不同。请勿把签字函或证件发到群里。</p>
+<p class="footnote" id="exampleNote">2026 年 12 月 15 日 iPhone 分步实测，使用虚拟材料。截图展示当时的操作位置，新版指令的首行措辞可能不同。</p>
+<a class="caseReturn" href="#ai">← 返回一键复制和实测表</a></div>
 </section>
 <section class="panel" id="manual" hidden tabindex="-1">
 <div class="row spread"><h2 id="stageTitle">填写个人信息</h2><button class="plain" id="reset">清空本页</button></div>
@@ -844,7 +909,7 @@ const HOME='https://wym671222-cyber.github.io/tianyaofu-objection-email/';
 
 const [heading,recipient,intro]=TEMPLATE.split('\n\n');
 const core=TEMPLATE.split('\n\n').slice(3,-1).join('\n\n');
-const groupText="【天曜府裙楼拟改酒店｜12 月 23 日反馈截止】\n1 栋四单元裙楼 1 层局部和 2–5 层商业拟改酒店 5 年。公示期为 2026 年 12 月 14 日至 23 日。\n\n邻居指南（含已发自查）\nhttps://wym671222-cyber.github.io/tianyaofu-objection-email/\n若反对，选一种方式即可\n① 自己填表签名，也可打印空白函。\n② 复制给 AI。手机首选豆包工作或 WorkBuddy 云电脑写函，签好后自己在邮箱加附件。已连 QQ 邮箱的电脑可看 WorkBuddy 发送前演示。\n\n写清意见、真名、住址和联系方式。邮件请附本人签字整函和有效身份证明复印件。证件和签字函勿发群里。也可邮寄。管家通知和 12345 工单不能替代。\n\n部分旧模板邮箱有误，请先核对「已发送」的完整地址、签名、附件和退信。齐全不用重发，错投或漏件先问罗工 0755-23335810。\n正确邮箱 longhglj@pnr.sz.gov.cn\n邮件标题 天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名（换成真名）\n\n官方公示 https://www.szlhq.gov.cn/xxgk/xwzx/tzgg/content/post_13111516.html";
+const groupText="【天曜府裙楼拟改酒店｜12 月 23 日反馈截止】\n1 栋四单元裙楼 1 层局部和 2–5 层商业拟改酒店 5 年。公示期为 2026 年 12 月 14 日至 23 日。\n\n邻居指南（含已发自查）\nhttps://wym671222-cyber.github.io/tianyaofu-objection-email/\n若反对，选一种方式即可\n① 自己填表签名，也可打印空白函。\n② 一键复制到自己的 AI 对话。让它先判断由谁发，再按提示回答问题、核对并签字。权限不明就自己发，勿先传证件。点表中 AI 名称可看步骤。\n\n写清意见、真名、住址和联系方式。邮件请附本人签字整函和有效身份证明复印件。证件和签字函勿发群里。也可邮寄。管家通知和 12345 工单不能替代。\n\n部分旧模板邮箱有误，请先核对「已发送」的完整地址、签名、附件和退信。齐全不用重发，错投或漏件先问罗工 0755-23335810。\n正确邮箱 longhglj@pnr.sz.gov.cn\n邮件标题 天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名（换成真名）\n\n官方公示 https://www.szlhq.gov.cn/xxgk/xwzx/tzgg/content/post_13111516.html";
 const signedName='天曜府-已签异议函.pdf';
 const day=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
 const cnDate=()=>day().split('-').join('/').replace('/','年').replace('/','月')+'日';
@@ -936,15 +1001,13 @@ let formRoute='';
 $('expandPrompt').onclick=()=>{
  const on=$('fullPrompt').classList.toggle('long');
  $('expandPrompt').setAttribute('aria-expanded',String(on));
- $('expandPrompt').textContent=on?'收起提示词 ↑':'展开完整提示词 ↓';
+ $('expandPrompt').textContent=on?'收起指令 ↑':'展开完整指令 ↓';
  if(!on){$('fullPrompt').scrollTop=0;$('copyTask').scrollIntoView({block:'center'});}
 };
-$('seePlatforms').onclick=e=>{
- e.preventDefault();
- $('platforms').open=true;
- $('platforms').querySelector('summary').focus({preventScroll:true});
- $('platforms').scrollIntoView({block:'start'});
-};
+all('#agentTable tr[data-entry]').forEach(tr=>tr.onclick=e=>{
+ if(e.target.closest('a')||window.getSelection()?.toString())return;
+ tr.querySelector('a').click();
+});
 let photos=[];
 let shown=0;
 function zoomPhoto(on){
@@ -1338,18 +1401,28 @@ window.addEventListener('pageshow',status);document.addEventListener('visibility
 setInterval(status,60000);
 function route(){
  const requested=location.hash.slice(1)||(location.pathname.endsWith('/assist.html')?'assist':location.pathname.endsWith('/signature-pad.html')?'online':'home');
- const key=['assist','doubao','workbuddy','cloud'].includes(requested)?'ai':requested;
+ const cases={
+  doubao:['豆包工作','本次实测需要本人手动发。豆包能拟函、生成待签 PDF，也能帮你写邮件。'],
+  cloud:['WorkBuddy 云电脑','本次云任务需要本人手动发。能收到文件，未找到个人邮箱外发工具。'],
+  workbuddy:['WorkBuddy 连电脑','已授权 QQ 邮箱的电脑可供 Agent 检查。实测到双附件模拟预览，未实发。本机使用可跳过手机选设备。'],
+  chat:['普通聊天助手','仅提供文字对话时，AI 负责写函，你在本人邮箱加附件并发送。以下为通用参考。'],
+  agent:['其他个人 Agent','在自己的助手里操作。先让它查当前任务的权限，再根据首行结论提供材料。以下为通用参考。']
+ };
+ const detail=Object.prototype.hasOwnProperty.call(cases,requested);
+ const key=detail||requested==='assist'?'ai':requested;
  if($('demo').open)closeDialog($('demo'));
  if(key==='ai'){
-  const selected=['workbuddy','cloud'].includes(requested)?requested:'doubao';
-  for(const el of all('#ai [data-case],#ai [data-intro]'))el.hidden=(el.dataset.case||el.dataset.intro)!==selected;
-  for(const a of all('#ai [data-choice]')){
-   if(a.dataset.choice===selected)a.setAttribute('aria-current','page');
-   else a.removeAttribute('aria-current');
+  $('aiHub').hidden=detail;
+  $('caseView').hidden=!detail;
+  for(const el of all('#ai [data-case]'))el.hidden=el.dataset.case!==requested;
+  for(const item of all('#caseView details'))item.open=false;
+  if(detail){
+   $('caseHeading').textContent=cases[requested][0]+' · 5 步';
+   $('caseIntro').textContent=cases[requested][1];
+   $('exampleNote').hidden=['chat','agent'].includes(requested);
   }
-  $('caseHeading').textContent=({workbuddy:'WorkBuddy 连电脑',cloud:'WorkBuddy 云电脑',doubao:'豆包工作'})[selected]+' · 5 步';
   $('fullPrompt').classList.remove('long');$('fullPrompt').scrollTop=0;
-  $('expandPrompt').setAttribute('aria-expanded','false');$('expandPrompt').textContent='展开完整提示词 ↓';
+  $('expandPrompt').setAttribute('aria-expanded','false');$('expandPrompt').textContent='展开完整指令 ↓';
  }
  const form=['online','scan'].includes(key);
  const sub=form||['ai','manual','paper'].includes(key);
@@ -1369,10 +1442,10 @@ function route(){
  $('ai').hidden=key!=='ai';
  $('paperPanel').hidden=key!=='paper';
  $('manual').hidden=!form;
- $('navBack').href=self?'#manual':'#home';
- $('navBack').textContent=self?'← 换一种方式':'← 返回首页';
+ $('navBack').href=detail?'#ai':self?'#manual':'#home';
+ $('navBack').textContent=detail?'← 一键复制与实测表':self?'← 换一种方式':'← 返回首页';
  const titles={manual:'自己填表签名',online:'在线填表',paper:'打印纸签',scan:'已有签字函',ai:'复制一句话给 AI'};
- document.title=(sub?(key==='ai'?titles.ai+' · '+$('caseHeading').textContent.split(' · ')[0]:titles[key])+' | ':'')+'天曜府公示异议行动指南';
+ document.title=(sub?(detail?cases[requested][0]+'使用参考':titles[key])+' | ':'')+'天曜府公示异议行动指南';
  if(form){
   formRoute=key;
   const scan=key==='scan';
