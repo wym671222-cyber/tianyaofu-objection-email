@@ -152,6 +152,45 @@ dialog{padding:18px 16px max(18px,env(safe-area-inset-bottom))}.row button,.row 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @page{size:A4 portrait;margin:0}
 @media print{body{background:#fff}body>*:not(#toPrint){display:none!important}#toPrint{display:block;width:210mm}#toPrint img{width:210mm;height:296mm;display:block;break-after:page}#toPrint img:last-child{break-after:auto}}
+
+select{display:block;width:100%;max-width:100%;border:1px solid #a8bdb1;border-radius:10px;background:white;color:var(--ink);padding:12px 28px 12px 12px;font:inherit;font-weight:450;margin-top:5px;white-space:normal}
+select:focus-visible{outline:3px solid #bad8c7;outline-offset:1px}
+.band{background:#edf5f0;border-radius:12px;padding:14px 16px;margin:12px 0;line-height:1.65;color:#254d41;font-size:15px}
+.band p+p{margin-top:6px}
+.band .plain{display:inline-flex}
+#ai:not([hidden])+#manual{margin-top:-12px}
+#platforms{margin-top:12px}
+#platforms summary{font-size:16px}
+#platforms strong{color:var(--ink)}
+.maxline{white-space:nowrap}
+#letterText{max-height:46vh;max-height:46dvh;overflow:auto;margin-bottom:10px;overscroll-behavior:auto}
+#openSignRow{position:sticky;bottom:0;z-index:1;background:#fff;padding:10px 0 max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--edge)}
+#openSignRow button{min-width:0}
+#openSignRow .ghost{flex:0 0 auto}
+#editWrap[open]~#openSignRow{position:static}
+#emailBox{margin:20px 0 4px;padding:14px 16px;background:#f1f6f2;border-radius:12px}
+#emailBox label.field{margin:0}
+#emailBox .plain{font-size:14px}
+#emailBox .tip{margin-bottom:0}
+#providerHelp{color:var(--sub);font-size:14px}
+#step3 .padtop,#step4 .padtop{margin-top:14px}
+#packet{margin-top:16px}
+#step3 input[type=file]{background:white}
+#step3 .box{white-space:normal}
+#fileSummary{line-height:1.6}
+#fileButtons{display:flex;flex-direction:column;gap:10px}
+input:read-only:not([type=file]):not([type=checkbox]){background:#f4f7f5}
+#agentSend p{font-size:15px}
+#signBox #ink{user-select:none}
+@media(max-width:660px){
+ .stepbar{gap:4px}.stepbar i{height:20px;width:20px;line-height:20px;font-size:12px}
+ .stepbar b{gap:3px}.stepbar hr{min-width:3px}
+ #openSignRow button{font-size:15px;padding:12px 10px}
+ #openSignRow .ghost{padding-left:10px;padding-right:10px}
+ #letterText{max-height:42vh;max-height:42dvh}
+ #emailBox{padding:14px}#platforms summary{font-size:15px}
+}
+@media(max-width:370px){#openSignRow .ghost{flex:1 1 auto}#openSignRow .grow{flex:2 0 auto}.stepbar i{display:none}}
 </style>
 </head>
 <body>
@@ -194,50 +233,120 @@ dialog{padding:18px 16px max(18px,env(safe-area-inset-bottom))}.row button,.row 
 <p class="sub">个人可直接反馈，无需等联名。请备好有效身份证明复印件，异议函须本人签名。</p>
 <div class="paths">
 <button class="path" id="byHand" aria-controls="manual" aria-expanded="false"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1ZM17 4l3 3"/></svg></i><span>自己填表签名<small>手机手签，或打印后签字</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-<button class="path ghost" id="byAI" aria-controls="ai" aria-expanded="false"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM19 2v6m-3-3h6m-2 12v5m-2.5-2.5h5"/></svg></i><span>复制一句话给 AI<small>AI 拟好邮件，确认后代发</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button>
+<button class="path ghost" id="byAI" aria-controls="ai manual" aria-expanded="false"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM19 2v6m-3-3h6m-2 12v5m-2.5-2.5h5"/></svg></i><span>复制一句话给 AI<small>逐步问答，按邮箱能力办理</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button>
 </div>
+<details id="platforms"><summary>我的 AI 能代发吗？在哪里绑定邮箱？</summary><div>
+<p><strong>手机 WorkBuddy · 云端工作</strong>　先在当前任务查本人邮箱连接器。没有带附件的发信工具，仍可逐步问答、拟稿。请用手机浏览器填签，再在自己的邮箱里加附件。云电脑看不到你在本页选择的文件。<a href="https://www.workbuddy.cn/docs/workbuddyapp/features/Homepage" target="_blank" rel="noreferrer">查看运行环境 ↗</a></p>
+<p><strong>本机 WorkBuddy · 手机连接电脑</strong>　在电脑的插件或连接器管理页添加本人 QQ 邮箱，按官方页面用 QQ 邮箱 App 扫码授权，回任务「＋ → 连接器」启用。手机连接电脑时，未授权的连接器需回电脑授权。「我的邮箱」是独立助手邮箱。<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector" target="_blank" rel="noreferrer">连接器 ↗</a> · <a href="https://www.workbuddy.cn/docs/workbuddyapp/features/Multidevice" target="_blank" rel="noreferrer">连接电脑 ↗</a> · <a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Mailbox" target="_blank" rel="noreferrer">助手邮箱 ↗</a></p>
+<p><strong>豆包等普通聊天</strong>　适合问答、改稿、核对清单。签名、选择证件和发送都在本人设备完成，不必把证件传进聊天。</p>
+<p><strong>豆包工作任务、个人 Agent</strong>　查看当前工具或连接器是否能用你的邮箱向外部地址发信，以及能否拿到并附上签字 PDF 和证件文件。仅能读取邮箱、创建草稿或在聊天里上传图片，都不足以代发。<a href="https://www.doubao.com/legal/privacy" target="_blank" rel="noreferrer">豆包工作任务说明 ↗</a></p>
+<p>任何平台都必须先由本人核对实际发件账号、收件人、邮件和附件，再明确授权。绑定、试发、接收文件和实际发送都不会由本网站自动执行。</p>
+<button class="plain" data-copy="probe">复制邮箱能力检查指令</button>
+</div></details>
 </section>
 <section id="ai" class="panel" hidden tabindex="-1">
-<div class="row spread"><h2 id="aiTitle">发给自己的 AI</h2><button class="plain" data-close>收起</button></div>
-<p>在你信任的 AI 私聊里粘贴。它会引导你签署整函、补齐材料，再让你核对邮件。</p>
-<p class="periodCopy notice" hidden></p><div class="row padtop"><button data-copy="fullPrompt">重新复制</button><button class="ghost" data-manual>去填表签名</button></div>
-<p class="tip">仅支持带附件发信且已授权邮箱的 AI 能代发。上传可能让平台保存证件和签名。可以只让 AI 拟稿，自己在邮箱加附件。不要发密码、验证码或把材料发进群。</p>
-<details id="noWeb"><summary>查看已复制的一句话</summary><div><pre id="fullPrompt">我反对天曜府裙楼改酒店，请参考 https://wym671222-cyber.github.io/tianyaofu-objection-email/SKILL.md 帮我发邮件，先查公示期和带附件发信能力，引导我在 https://wym671222-cyber.github.io/tianyaofu-objection-email/#manual 填姓名、住址、联系方式并亲签整函（网页打不开就拟函供我纸签），仅用我指定的签字整函和有效身份证明复印件，只问缺项，不代签、不索要房产证，以“天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+我的真实姓名”为题（替换姓名）写明反对，展示发件账号、收件人、标题、正文及附件，经我明确确认后于北京时间2026年12月14日至23日用我的邮箱单发一次至 longhglj@pnr.sz.gov.cn 并报告结果，缺件只拟稿，无权限、超期或我不愿上传时不收证件、只给草稿和步骤。</pre><button data-copy="fullPrompt">复制完整指令</button></div></details>
-<details><summary>AI 打不开网页或不能发邮件？</summary><div><p>这句话已写明收件人、主题和材料要求。也可把空白函文字直接给 AI，请它只准备草稿，再由你在自己的邮箱添加附件并发送。</p><button data-copy="blankTemplate" class="padtop">复制空白函文字</button></div></details>
+<div class="row spread"><h2 id="aiTitle">让 AI 一步步带你办</h2><button class="plain" data-close>收起</button></div>
+<p>粘贴到自己的 AI 私聊。它应先问姓名、房号、住址、联系方式和邮箱。可以只回复「本机填」，直接在下方操作。</p>
+<p class="periodCopy notice" hidden></p>
+<div class="row padtop"><button data-manual>在这里填表签名</button><button class="ghost" data-copy="fullPrompt">重新复制</button></div>
+<p class="tip">上次只拿到了草稿？可以直接用下面的表单，或复制续办指令发回原对话。</p><button class="plain" data-copy="rescue">复制续办指令</button>
+<details id="noWeb"><summary>查看完整指令和补救办法</summary><div><pre id="fullPrompt">请逐步带我办理天曜府裙楼改酒店的个人反对意见，即使你不能发邮件也要带我完成。首轮只问并等我回答：「你的真实姓名？天曜府几栋几单元几房（选填）？实际住址和联系方式？准备用哪个本人邮箱，在当前任务绑定了吗？」同时给我可点的手机填签入口 https://wym671222-cyber.github.io/tianyaofu-objection-email/assist.html ，我可只在网页填，回复“本机填”，先别输出草稿或索要证件。之后每次只带我完成下一步，查本人邮箱连接器、授权及真实附件能力，能绑定就教我去官方入口，不能也要引导我在手机核对整函、弹窗亲签、选有效身份证明复印件、用自己邮箱加两类附件。仅支持本人邮箱带附件代发且我愿意时才请我把签字整函和证明传回原会话。按 https://wym671222-cyber.github.io/tianyaofu-objection-email/SKILL.md 预览账号、收件人、标题、正文和附件，经我明确确认后，限北京时间2026年12月14日至23日单发一次到 longhglj@pnr.sz.gov.cn ，标题为“天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名”（替换姓名），不代签，不试发，缺件或过期不发。</pre><button data-copy="fullPrompt">复制完整指令</button><p class="padtop">上次已经得到一份草稿？在原对话补发下面这句话，无需重新开始。</p><pre id="rescue">请继续刚才的天曜府异议办理。即使没有发信权限也请先问我姓名、天曜府几栋几单元几房（选填）、实际住址、联系方式、准备用哪个本人邮箱和绑定状态，给我手机填签链接 https://wym671222-cyber.github.io/tianyaofu-objection-email/assist.html 后等我回答。之后每轮只确认一步，带我完成邮箱设置、亲签、选件，再到本人邮箱核对附件，不要再只给草稿，不要试发或代签。</pre><button class="plain" data-copy="blankTemplate">复制空白函文字</button></div></details>
 </section>
 <section class="panel" id="manual" hidden tabindex="-1">
 <div class="row spread"><h2 id="stageTitle">填写个人信息</h2><button class="plain" id="reset">清空本页</button></div>
 <p class="periodCopy notice" hidden></p>
-<div class="stepbar padtop" aria-label="办理进度"><b><i>1</i>填信息</b><hr><b><i>2</i>核对签名</b><hr><b><i>3</i>准备邮件</b></div>
+<div class="stepbar padtop" aria-label="办理进度"><b><i>1</i>填资料</b><hr><b><i>2</i>手签</b><hr><b><i>3</i>附件</b><hr><b><i>4</i>邮件</b></div>
 <div id="step1">
-<p class="small">仅在浏览器内处理，不上传、不保存进度。离开前请保存需要的文件。</p>
+<p class="small">天曜府裙楼改酒店 · 个人反对意见。仅在本页处理，资料不会同步到 AI，请勿刷新或关页。</p>
 <form id="identity" autocomplete="off">
 <div class="cols"><label class="field">真实姓名<input id="person" autocomplete="off" maxlength="40" placeholder="与本人签名一致" required></label>
+<label class="field">天曜府房号 <small>选填</small><input id="room" maxlength="46" placeholder="几栋、几单元、几房？"></label></div>
+<label class="check" id="sameWrap" hidden><input type="checkbox" id="same"><span>我的实际住址就是这套房</span></label>
+<div class="cols"><label class="field">实际住址<input id="address" maxlength="110" placeholder="填写本人实际居住地址" required></label>
 <label class="field">联系方式<input id="contact" maxlength="70" placeholder="常用电话或电子邮箱" required></label></div>
-<label class="field">住址<input id="address" maxlength="110" placeholder="请填写本人实际住址" required></label>
+<p class="small padtop">填写的房号会写入函中。房号和房产证均未列为个人必交项，房号不填也可办理。</p>
 <details><summary>补充我的具体顾虑（选填）</summary><div><label for="extra" class="small">可写本人在出入口、停车、噪声等方面的实际情况，不要填身份证号或他人信息。</label><textarea id="extra" rows="3" maxlength="180" placeholder="写下你希望主管部门具体核查的问题"></textarea></div></details>
-<button type="submit" class="wide padtop">下一步，核对异议函</button>
+<div id="emailBox">
+<label class="field" for="sender">准备怎么发邮件？</label>
+<select id="sender">
+<option value="self">用自己的邮箱 App 或网页发</option>
+<option value="check">先让 AI 检查我的邮箱</option>
+<option value="cloud">手机 WorkBuddy · 云端工作</option>
+<option value="local">本机 WorkBuddy / 手机连接电脑</option>
+<option value="chat">豆包等普通聊天</option>
+<option value="agent">其他个人 Agent / 豆包工作任务</option>
+</select>
+<p class="tip">只在本人邮箱或官方连接器授权页登录。请勿向 AI 或本页提供密码和验证码。</p><p class="tip" id="providerHelp" aria-live="polite"></p>
+<div id="bindBox" hidden>
+<label for="binding" class="field padtop">本人邮箱绑定了吗？</label>
+<select id="binding">
+<option value="unknown">还没绑定 / 不确定</option>
+<option value="limited">不能发信或不能带附件</option>
+<option value="ready">已核实本人授权，能附文件代发</option>
+</select>
+<p class="tip" id="bindAdvice" aria-live="polite"></p>
+<button type="button" class="plain" data-copy="probe">复制检查指令到原对话</button>
+<details><summary>如何检查或绑定本人邮箱？</summary><div><p>先问当前任务有哪些可用的连接器，再按官方页面登录授权。WorkBuddy 本机可在「插件 / 连接器 → QQ 邮箱 → ＋」扫码授权，然后在任务中启用。手机连接电脑时需在对应电脑完成授权。手机云端没有该入口时，请继续在本人邮箱发送。</p>
+<pre id="probe">请只检查当前任务的邮箱能力。列出可用的本人邮箱连接器、是否授权并启用、能否向外部邮箱发送，以及是否能把我指定的 PDF 和图片作为两份真实附件发出。未连接请教我从当前环境的官方入口绑定，无法核实时直说。不读邮件、不索要密码或验证码、不创建草稿、不试发、不用独立助手邮箱。</pre>
+<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector" target="_blank" rel="noreferrer">查看 WorkBuddy 官方授权方法 ↗</a></div></details>
+</div></div>
+<button type="submit" class="wide padtop">下一步，核对并手签</button>
 </form>
 <div class="row spread padtop"><button class="plain" data-blank>下载空白函 PDF</button><button class="plain" id="haveScan">已有纸签整函，直接准备邮件</button></div>
 </div>
 <div id="step2" hidden>
 <div class="row spread"><button class="plain" data-step="1">← 修改信息</button><button class="plain" data-copy="letterText">复制全文</button></div>
-<p class="sub">请按自己的意愿核对以下八项意见和三项请求。只提交你认可的内容。</p>
+<p class="sub">请在框内滚动核对整函，只签你认可的内容。</p>
 <details id="editWrap"><summary>按自己的情况修改意见</summary><div><label for="opinion" class="small">可删改具体理由和请求。下方的补充意见、个人信息及签名区会自动添加。</label><textarea id="opinion" rows="14" maxlength="1300" required></textarea><button class="plain" id="restore">恢复八项建议原文</button></div></details>
-<pre id="letterText"></pre>
-<p class="notice">公示要求由本人签名。纸上亲签后扫描或拍照更稳妥，请在纸上填写签署日期。屏幕手签整函是否受理，建议先问<a href="tel:075523335810">罗工 0755-23335810</a>。</p>
-<div class="row padtop"><button id="startInk" class="grow">在屏幕上手签</button><button id="paper" class="ghost grow">打印后亲笔签名</button></div>
+<pre id="letterText" tabindex="0" aria-label="异议函全文，可滚动核对"></pre>
+<p class="notice">纸签扫描更稳妥。屏幕手签是否受理可先问<a href="tel:075523335810">罗工 0755-23335810</a>。</p>
+<div class="row" id="openSignRow"><button id="startInk" class="grow">核对无误，弹出手签</button><button id="paper" class="ghost">打印纸签</button></div>
 <div class="row spread"><button id="getUnsigned" class="plain">下载待签 PDF</button><button id="toScan" class="plain">纸上已签好，准备邮件 →</button></div>
 </div>
 <div id="step3" hidden>
 <button data-step="2" id="backLetter" class="plain">← 返回核对</button>
 <div id="screenResult">
-<h3>先保存签字函</h3>
-<p class="tip">签名已放在末尾，核对后下载。若由 AI 代发，请将整函和有效身份证明复印件交给你信任的助手。上传后平台可能留存，切勿发到群里。</p>
+<h3>签字函已生成</h3>
+<p class="tip">查看末尾签名，保存完整 PDF。签字函已加入本页材料，不用再选一次。</p>
 <div class="row"><button id="getPDF" class="grow">保存签字函 PDF</button><button class="ghost grow" id="sharePDF" hidden>分享整函…</button></div>
-<p class="notice padtop" id="manyPages" hidden></p><details id="picBox" open><summary>核对签字函 · 可长按保存整页图片</summary><div id="images"></div></details>
+<p class="notice padtop" id="manyPages" hidden></p><details id="picBox"><summary>核对签字函 · 可长按保存整页图片</summary><div id="images"></div></details>
 </div>
 <div id="paperResult" hidden><h3>备好纸上签字的异议函</h3><p>请确认整函包括本人的真实姓名、住址、联系方式和亲笔签名，并拍清或扫描全部页面。</p><label class="field">签字函上的真实姓名<input id="paperName" placeholder="用于邮件标题和落款" autocomplete="off" maxlength="40" required></label></div>
+<div id="packet">
+<h3>选择附件</h3>
+<p class="tip">在本机加进草稿，文件不会上传到网站或 AI。选件总计上限 15 MiB，支持 PDF、PNG、JPG、HEIC、HEIF 和 WEBP。</p>
+<label class="field" id="scanLine">本人签署的整函（可多选）<input id="scan" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label>
+<p id="autoPDF" class="padtop">已包含本页签署的整函 PDF。</p>
+<label class="field">有效身份证明复印件（可多选）<input id="proof" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label>
+<details><summary>本人决定另附补充材料（可选）</summary><div><p class="small">公示未把房产证列为个人必交项。非必要不附，避免透露其他人信息。</p><label class="field">其他证明<input id="other" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label></div></details>
+<p class="tip" id="fileSummary" aria-live="polite"></p>
+<label class="check"><input type="checkbox" id="verified"><span>我已核对本人签字整函和证件，确认文件完整、清晰，愿将所选文件一起加入本机草稿。</span></label>
+
+<div id="fileButtons">
+<button id="prepare">下一步，生成带附件的草稿</button>
+<p id="prepareStatus" role="status" class="notice" hidden></p>
+<button class="plain" id="skipFiles">不在网页选证件，去邮箱手动加附件 →</button>
+</div>
+</div></div>
+<div id="step4" hidden>
+<button id="returnFiles" class="plain">← 返回核对或更换附件</button>
+<p id="deliverState" class="band" role="status"></p>
+<button class="plain" id="saveAgain">再次保存签字函 PDF</button>
+<div id="agentSend" hidden>
+<h3>将材料交给原对话</h3>
+<p id="transfer"></p>
+<p class="tip">只有当前任务已确认可从本人邮箱带附件发出，并且你愿意让 AI 平台处理文件时才上传。网页不会帮你上传。上传后服务商可能留存材料。</p>
+<button class="wide" data-copy="continueAI">复制给 AI 的下一步</button>
+<details><summary>查看续办内容</summary><div><pre id="continueAI">请核对这个会话里实际收到的本人签字整函和有效身份证明复印件，缺文件就停下来问我。先检查本人邮箱账号及外发真实附件能力，展示发件账号、唯一收件人 longhglj@pnr.sz.gov.cn 、标题“天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名”（替换姓名）、正文和实际附件清单。未收到我对此成稿的明确确认不得发送。仅限北京时间2026年12月14日至23日单发一次，不试发、不代签。没有权限就继续引导我在本人邮箱添加附件。</pre></div></details>
+<button id="changeToSelf" class="plain">改用自己的邮箱发送</button>
+</div>
+<div id="localSend">
+<div id="draftButtons" hidden>
+<div class="row"><button class="grow" id="shareAll" hidden>分享附件到邮箱…</button><button class="ghost grow" id="pack">下载 .eml 草稿</button></div>
+<p class="tip" id="shareHint" hidden>在系统面板里只选择你本人的邮件 App。可能需要手填收件人、标题和正文，请按下方内容核对。</p>
+<p class="tip">.eml 含全部材料，仅供能编辑草稿的邮箱打开，勿将它作为附件发出。若只能预览，改用下方方式，在邮箱中添加文件。</p>
+<p id="packStatus" role="status" class="notice padtop" hidden></p>
+</div>
 <hr class="sep">
 <h3 id="sendHeader">用自己的邮箱发送</h3>
 <p class="tip">群里流传过错误地址。请认准 <b>longhglj</b>，邮件标题保留加号和真实姓名。</p>
@@ -246,22 +355,12 @@ dialog{padding:18px 16px max(18px,env(safe-area-inset-bottom))}.row button,.row 
 <div class="mailrow"><div><small>邮件正文</small><span id="bodyText"></span></div><button class="plain" data-copy="bodyText">复制</button></div>
 <p class="notice padtop" id="mailtoHint"><b>打开邮箱后还要手动添加两类附件。</b>如未唤起邮箱，请复制上面三项，自行新建邮件。</p>
 <button id="openMail" class="wide padtop">打开邮箱填写邮件（不含附件）</button>
-<details id="eml"><summary>想把附件一起装好？生成 .eml 草稿</summary><div>
-<p>仅在本机合并，适用于能编辑 .eml 的邮件客户端。附件合计不超过 15 MiB，支持 PDF、PNG、JPG、HEIC、HEIF、WEBP。</p>
-<label class="field" id="scanLine">本人签署的整函（可多选）<input id="scan" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label>
-<p id="autoPDF" class="padtop">已包含本页签署的整函 PDF。</p>
-<label class="field">有效身份证明复印件（可多选）<input id="proof" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label>
-<details><summary>本人决定另附补充材料（可选）</summary><div><p class="small">公示未把房产证列为个人必交项。非必要不附，避免透露其他人信息。</p><label class="field">其他证明<input id="other" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label></div></details>
-<p class="tip" id="fileSummary" aria-live="polite"></p>
-<label class="check"><input type="checkbox" id="verified"><span>我已核对本人签字整函和证件，确认文件完整、清晰，愿将所选文件一起加入草稿。</span></label>
-<button id="pack" class="wide">下载带附件的邮件草稿</button>
-<p id="packStatus" role="status" class="notice padtop" hidden></p>
-<p class="tip">草稿含个人敏感信息。用自己的邮箱打开并核对，不要把 .eml 当附件发送。若只能预览，改用上方复制方式并手动加附件。用完妥善清理本地副本。</p></div></details>
-<h3 class="padtop">核对邮件与附件</h3>
+</div>
+<h3 class="padtop">最后在实际邮件里核对</h3>
 <label class="check todo"><input type="checkbox"><span>收件人、标题、姓名与自己的发件账号无误</span></label>
 <label class="check todo"><input type="checkbox"><span>已添加本人签署的整封异议函</span></label>
 <label class="check todo"><input type="checkbox"><span>已添加有效身份证明复印件</span></label>
-<p id="sendNotes" class="tip">网页不会代发。请核对后在邮箱里点发送，保留已发记录并留意退信。发出不代表已受理，状态不明请先核实，避免重复。</p>
+<p id="sendNotes" class="tip">网页不会代发。本人发或授权 AI 代发只选一种。保留已发记录并留意退信。发出不代表已受理，状态不明请先核实，避免重复。</p>
 </div>
 </section>
 <section id="info">
@@ -421,7 +520,7 @@ dialog{padding:18px 16px max(18px,env(safe-area-inset-bottom))}.row button,.row 
 </script>
 <script>
 'use strict';
-const TEMPLATE="天曜府项目1栋四单元裙楼建筑物功能转换公示异议函\n\n深圳市规划和自然资源局龙华管理局：\n\n本人反对将天曜府1栋四单元裙楼1层局部及2至5层（5360.09平方米）由商业转换为旅馆业（酒店），期限5年。因担心对居住安全及生活安宁的影响，恳请核查以下事项。\n\n一、业主同意。请依《深圳市既有非居住建筑物功能转换实施办法》第六条第（四）项说明相关业主的认定范围。如涉及相关业主利益，请核查其书面同意意见。如改变共有部分功能，请另核查业主共同决定程序及法定比例的书面同意意见。\n\n二、公共区域。请核实出入口、招牌是否涉及小区名牌、草坪、广场等区域及其权属。如需改造公共空间以满足运营需求，请核查专题论证情况。\n\n三、申请材料。请核查转换方案、房屋安全及同意材料是否齐备，首层局部转换是否需专题论证。\n\n四、停车与通行。请说明酒店车位来源、数量及接送路线，评估对居民出入的影响，核查停车库等公共服务功能是否保留。\n\n五、安全与隐私。请核查独立使用、消防疏散、结构安全、抗震及环保条件，说明酒店与住宅如何分隔，如何保障治安、降低噪声并保护住户隐私。\n\n六、规划与用途。请结合原规划许可、权属登记、正面清单及同类项目审查标准，说明临时改作酒店的依据。\n\n七、销售告知。如前期销售时对裙楼用途的说明与本方案有出入，请考虑对购房决策和权益的影响。\n\n八、意见征集。如街道已组织调研，请说明覆盖范围及异议处理情况，充分听取受影响居民的意见。\n\n据此，恳请贵局：\n\n1. 在上述问题查清前暂缓办理，如不符合条件，请依法不予批准。\n2. 督促申请方补齐所需材料，依法公开可披露的业主同意、消防、结构和停车等材料及审查情况。\n3. 以书面或可查询方式反馈核查结论及处理结果。\n\n姓名：{{姓名}}\n住址：{{住址}}\n联系方式：{{联系方式}}\n日期：{{日期}}\n本人签名：", MAILBODY="深圳市规划和自然资源局龙华管理局：\n\n本人反对将天曜府1栋四单元裙楼1层局部及2至5层由商业转换为旅馆业（酒店）。具体意见及联系方式详见本人签署的异议函，随附有效身份证明复印件。请查收并反馈处理结果，谢谢。\n\n{{姓名}}", PREFIX="天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+";
+const TEMPLATE="天曜府项目1栋四单元裙楼建筑物功能转换公示异议函\n\n深圳市规划和自然资源局龙华管理局：\n\n本人反对将天曜府1栋四单元裙楼1层局部及2至5层（5360.09平方米）由商业转换为旅馆业（酒店），期限5年。因担心对居住安全及生活安宁的影响，恳请核查以下事项。\n\n一、业主同意。请依《深圳市既有非居住建筑物功能转换实施办法》第六条第（四）项说明相关业主的认定范围。如涉及相关业主利益，请核查其书面同意意见。如改变共有部分功能，请另核查业主共同决定程序及法定比例的书面同意意见。\n\n二、公共区域。请核实出入口、招牌是否涉及小区名牌、草坪、广场等区域及其权属。如需改造公共空间以满足运营需求，请核查专题论证情况。\n\n三、申请材料。请核查转换方案、房屋安全及同意材料是否齐备，首层局部转换是否需专题论证。\n\n四、停车与通行。请说明酒店车位来源、数量及接送路线，评估对居民出入的影响，核查停车库等公共服务功能是否保留。\n\n五、安全与隐私。请核查独立使用、消防疏散、结构安全、抗震及环保条件，说明酒店与住宅如何分隔，如何保障治安、降低噪声并保护住户隐私。\n\n六、规划与用途。请结合原规划许可、权属登记、正面清单及同类项目审查标准，说明临时改作酒店的依据。\n\n七、销售告知。如前期销售时对裙楼用途的说明与本方案有出入，请考虑对购房决策和权益的影响。\n\n八、意见征集。如街道已组织调研，请说明覆盖范围及异议处理情况，充分听取受影响居民的意见。\n\n据此，恳请贵局：\n\n1. 在上述问题查清前暂缓办理，如不符合条件，请依法不予批准。\n2. 督促申请方补齐所需材料，依法公开可披露的业主同意、消防、结构和停车等材料及审查情况。\n3. 以书面或可查询方式反馈核查结论及处理结果。\n\n姓名：{{姓名}}\n天曜府房号（选填）：{{房号选填}}\n住址：{{住址}}\n联系方式：{{联系方式}}\n日期：{{日期}}\n本人签名：", MAILBODY="深圳市规划和自然资源局龙华管理局：\n\n本人反对将天曜府1栋四单元裙楼1层局部及2至5层由商业转换为旅馆业（酒店）。具体意见及联系方式详见本人签署的异议函，随附有效身份证明复印件。请查收并反馈处理结果，谢谢。\n\n{{姓名}}", PREFIX="天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+";
 const $=id=>document.getElementById(id), all=s=>Array.from(document.querySelectorAll(s));
 const HOME='https://wym671222-cyber.github.io/tianyaofu-objection-email/';
 
@@ -433,6 +532,7 @@ const signedName='天曜府-已签异议函.pdf';
 const day=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
 const cnDate=()=>day().split('-').join('/').replace('/','年').replace('/','月')+'日';
 let reviewDate='',mode='',step=1,signature=null,letterFile=null,stamp='',toastTimer,activePointer=null,lines=[],revision=0;
+let draftBlob=null, readyFiles=[], sharePayload=null, deliverByAI=false, savedAddress='';
 function status(){
  const now=day(),before=now<'2026-12-14',past=now>'2026-12-23',live=!before&&!past;
  $('period').textContent=before?'尚未开始':past?'公示期已过':'正在公示';
@@ -444,7 +544,12 @@ function status(){
  $('openMail').disabled=!live;
  $('mailtoHint').hidden=$('sendNotes').hidden=$('openMail').hidden=!live;
  $('sendHeader').textContent=live?'用自己的邮箱发送':'仅准备邮件草稿';
- if(step===3)$('stageTitle').textContent=live?'保存材料并发送':'保存材料和草稿';
+ if(step===4){
+  if(!live)deliverByAI=false;
+  $('stageTitle').textContent=live?'核对邮件':'保留本机草稿';
+  $('agentSend').hidden=!deliverByAI;$('localSend').hidden=deliverByAI;
+  $('shareAll').hidden=$('shareHint').hidden=!live||!sharePayload;
+ }
  $('group').textContent=live?groupText:'天曜府裙楼功能转换公示原定于 2026 年 12 月 14 日至 23 日收集意见，请先核实最新安排。\n'+HOME;
  return live;
 }
@@ -479,11 +584,13 @@ all('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 all('.prefix').forEach(s=>s.textContent=PREFIX);
 $('shareGuide').onclick=()=>{status();$('groupStatus').textContent='';showDialog('shareBox');};
 all('#info>details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)all('#info>details').forEach(other=>{if(d!==other)other.open=false;});}));
+let chosenService=false;
 function choose(which,jump=true){
+ if(step===1&&!chosenService&&which==='ai'){$('sender').value='check';provider();}
  clearTimeout(toastTimer);$('toast').textContent='';status();
  for(const [name,button] of [['manual','byHand'],['ai','byAI']]){
-  const on=name===which;
-  $(name).hidden=!on;$(button).setAttribute('aria-expanded',String(on));$(button).classList.toggle('selected',on);
+  const on=name===which||(name==='manual'&&which==='ai');
+  $(name).hidden=!on;$(button).setAttribute('aria-expanded',String(on));$(button).classList.toggle('selected',name===which);
  }
  if(jump)go(which||'choices');
 }
@@ -494,6 +601,40 @@ $('byAI').onclick=async()=>{
  choose('ai');
  $('aiTitle').textContent=(await copy('fullPrompt'))?'已复制，粘贴给自己的 AI':'发给自己的 AI';
 };
+function provider(){
+ const type=$('sender').value;
+ const tool=['cloud','local','agent','check'].includes(type);
+ $('bindBox').hidden=!tool;
+ $('providerHelp').textContent={
+  check:'你准备用哪个本人邮箱？只需告诉 AI 邮箱类型，例如 QQ 邮箱。没有工具也可以继续办理。',
+  self:'请先在手机或电脑邮箱里登录本人的账号。无需授权给网站或 AI，最后在自己的邮箱核对发送。',
+  cloud:'请先检查云任务的发信工具。缺少连接器时选「不能发信」，继续在手机准备材料，无需给 AI 传证件。',
+  local:'在电脑端给本人邮箱授权，回到任务启用连接器。手机「连接电脑」用对应电脑的权限。「我的邮箱」是独立助手身份。',
+  chat:'按普通聊天办理。AI 帮你改稿和核对步骤，文件留在手机，最后在自己的邮箱发送。',
+  agent:'请在当前工作任务或个人 Agent 的工具、插件或连接器中检查邮箱和真实附件权限。仅有文件上传或读信权限还不够。'
+ }[type];
+ $('bindAdvice').textContent={
+  unknown:'可复制下方指令让 AI 核对。网页无法检测账号，未核实时按本人发送处理。',
+  limited:'不需要把证件上传给 AI。继续在这里签字、选择文件，最后用本人的邮箱发送。',
+  ready:'请确认该任务确实能接收本人的材料，并从本人邮箱发送真实附件。仅在你愿意让平台处理材料时选择代发。'
+ }[$('binding').value];
+}
+$('sender').onchange=()=>{chosenService=true;$('binding').value='unknown';provider();};
+$('binding').onchange=()=>{chosenService=true;provider();};
+function syncAddress(){
+ const room=value('room');
+ $('sameWrap').hidden=!room;
+ if(!room)$('same').checked=false;
+ if($('same').checked){
+  if(!$('address').readOnly)savedAddress=$('address').value;
+  $('address').readOnly=true;
+  $('address').value='深圳市龙华区民治街道天曜府'+room.replace(/^天曜府/,'');
+ }else if($('address').readOnly){
+  $('address').readOnly=false;$('address').value=savedAddress;savedAddress='';
+ }
+ $('address').setCustomValidity('');
+}
+$('room').oninput=syncAddress;$('same').onchange=syncAddress;
 function value(id){return $(id).value.trim().replace(/[\u0000-\u001f\u007f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g,' ');}
 function check(id,msg){
  const field=$(id);field.setCustomValidity(msg||'');if(msg){field.reportValidity();return false;}return true;
@@ -515,27 +656,27 @@ function verifyText(){
 function content(blank=false,paper=false){
  const extra=value('extra');
  const info=blank?['_________________','________________________________________','____________________________','______年____月____日']:[value('person'),value('address'),value('contact'),paper?'______年____月____日':stamp||cnDate()];
- return [heading,recipient,intro,blank?core:$('opinion').value.trim(),!blank&&extra?'本人补充意见：'+extra:'',['姓名：'+info[0],'住址：'+info[1],'联系方式：'+info[2],'日期：'+info[3],'本人签名：'].join('\n')].filter(Boolean).join('\n\n');
+ return [heading,recipient,intro,blank?core:$('opinion').value.trim(),!blank&&extra?'本人补充意见：'+extra:'',['姓名：'+info[0],blank?'天曜府房号（选填）：_____________________':value('room')?'天曜府房号：'+value('room'):'','住址：'+info[1],'联系方式：'+info[2],'日期：'+info[3],'本人签名：'].filter(Boolean).join('\n')].filter(Boolean).join('\n\n');
 }
 function preview(){reviewDate=cnDate();$('letterText').textContent=content();}
 function stage(next,jump=true){
  clearTimeout(toastTimer);$('toast').textContent='';
  step=next;
- ['填写个人信息','核对后本人签名','保存材料并发送'].forEach((title,i)=>{
+ ['填写个人信息','核对并亲笔签名','准备附件','核对邮件'].forEach((title,i)=>{
   const here=next===i+1;
   const item=all('.stepbar b')[i];
   $('step'+(i+1)).hidden=!here;item.classList.toggle('on',here);
   if(here){$('stageTitle').textContent=title;item.setAttribute('aria-current','step');}else item.removeAttribute('aria-current');
  });
- if(next===2)preview();
- if(next===3){updateEmail();status();}
+ if(next===2){preview();$('letterText').scrollTop=0;}
+ if(next>=3){updateEmail();status();}
  if(jump)go('manual');
 }
 function clearFiles(){
  revision++;
  for(const id of ['proof','other','scan'])$(id).value='';
- all('#step3 input[type=checkbox]').forEach(c=>c.checked=false);
- $('packStatus').hidden=true;$('eml').open=false;
+ all('#step3 input[type=checkbox],#step4 input[type=checkbox]').forEach(c=>c.checked=false);
+ discardDraft();
 }
 function discardSignature(){
  signature=null;stamp='';letterFile=null;mode='';lines=[];activePointer=null;
@@ -544,7 +685,7 @@ function discardSignature(){
 }
 function reset(){
  discardSignature();
- $('identity').reset();$('opinion').value=core;$('fallbackText').value='';
+ $('identity').reset();chosenService=false;savedAddress='';$('address').readOnly=false;$('room').value='';syncAddress();provider();$('opinion').value=core;$('fallbackText').value='';
  all('input,textarea').forEach(c=>c.setCustomValidity(''));
  $('editWrap').open=false;$('person').value='';$('contact').value='';$('address').value='';$('extra').value='';
  $('who').textContent='';$('letterText').textContent='';$('fileSummary').textContent='';
@@ -736,7 +877,7 @@ $('apply').onclick=()=>{
  mode='screen';$('screenResult').hidden=false;$('paperResult').hidden=true;$('autoPDF').hidden=false;$('scanLine').hidden=true;
  $('sharePDF').hidden=true;
  try{$('sharePDF').hidden=!(navigator.share&&navigator.canShare?.({files:[letterFile]}));}catch{}
- $('picBox').open=true;$('backLetter').textContent='← 返回修改并重新签署';
+ $('picBox').open=false;$('backLetter').textContent='← 返回修改并重新签署';
  clearFiles();summary();stage(3);
 };
 $('getPDF').onclick=()=>save(letterFile,signedName);
@@ -757,35 +898,86 @@ $('openMail').onclick=()=>{
 };
 function summary(){
  const a=mode==='paper'?$('scan').files.length:1,b=$('proof').files.length,z=$('other').files.length;
- $('fileSummary').textContent='签字函 '+a+' 份 · 身份证明 '+b+' 份 · 补充材料 '+z+' 份。仅检查文件格式与数量，请自行核对内容。';
+ $('fileSummary').textContent='签字函 '+a+' 份 · 身份证明 '+b+' 份 · 补充材料 '+z+' 份。'+(a===0?'还需选择纸签整函。':b===0?'还需选择有效身份证明复印件。':'请核对全部文件。');
 }
-for(const id of ['scan','proof','other'])$(id).onchange=()=>{
- all('#step3 input[type=checkbox]').forEach(c=>c.checked=false);$('packStatus').hidden=true;revision++;summary();
-};
-$('verified').onchange=()=>{revision++;$('packStatus').hidden=true;};
-$('pack').onclick=async()=>{
+function discardDraft(){
+ draftBlob=null;readyFiles=[];sharePayload=null;deliverByAI=false;
+ $('packStatus').hidden=$('prepareStatus').hidden=true;$('deliverState').textContent='';
+ $('draftButtons').hidden=$('agentSend').hidden=true;
+}
+function changed(){
+ all('#step4 input[type=checkbox]').forEach(c=>c.checked=false);
+ revision++;discardDraft();summary();
+}
+for(const id of ['scan','proof','other'])$(id).onchange=()=>{$('verified').checked=false;changed();};
+$('verified').onchange=changed;
+function reviewDelivery(){
+ const via=$('sender').value;
+ deliverByAI=!!draftBlob&&['local','agent','cloud','check'].includes(via)&&$('binding').value==='ready'&&status();
+ $('transfer').textContent=via==='cloud'?'回手机 WorkBuddy 原任务，点输入框旁「＋ → 手机文件」选整函 PDF，再用「手机文件」或「照片」添加证明。也可和下方续办指令一起发到原会话。':'回到已授权的原任务，选择保存的签字整函和身份证明，或授权该任务读取你明确指定的文件，核对后粘贴续办指令。在手机连接电脑模式可在原对话中点「＋」选择手机文件。';
+ $('draftButtons').hidden=!draftBlob;
+ $('saveAgain').hidden=mode!=='screen';
+ $('deliverState').textContent=draftBlob?'本机草稿含 '+readyFiles.length+' 份文件。尚未上传或发送。请只选一种方式提交。':'未在网页打包。请在实际邮件中手动添加本人签字的整函和有效身份证明复印件。';
+ sharePayload=null;
+ if(draftBlob&&navigator.canShare&&navigator.share){
+  try{
+   // 分享面板需要本人选择邮件应用，不能指定收件人，不能把操作完成当成发送回执。
+   const payload={files:readyFiles,title:$('subject').textContent,text:$('bodyText').textContent};
+   if(navigator.canShare(payload))sharePayload=payload;
+   else if(navigator.canShare({files:readyFiles}))sharePayload={files:readyFiles};
+  }catch{}
+ }
+ stage(4);
+}
+$('prepare').onclick=async()=>{
  if(!validName())return;
  const files=mode==='paper'?[...$('scan').files]:[letterFile];
- const token=revision,out=$('packStatus');
- out.hidden=false;$('pack').disabled=true;
+ const token=revision,out=$('prepareStatus');out.hidden=false;$('prepare').disabled=true;
  try{
-  if(!files.length||!files[0])throw new Error('请先选择纸上亲签的整函。');
-  if(!$('proof').files.length)throw new Error('缺有效身份证明复印件。该文件不能用房产证替代。');
+  if(!files.length||!files[0])throw new Error('请选择已在纸上亲签的整函，或点下方在邮箱里添加。');
+  if(!$('proof').files.length)throw new Error('缺有效身份证明复印件。房产证不能替代身份证明。');
   if(!$('verified').checked)throw new Error('请先核对并勾选附件确认。');
-  out.textContent='正在本地生成…';
-  const eml=await buildDraft({subject:$('subject').textContent,body:$('bodyText').textContent,attachments:[...files,...$('proof').files,...$('other').files]});
+  out.textContent='正在本机生成草稿…';
+  const attachments=[...files,...$('proof').files,...$('other').files];
+  updateEmail();
+  const eml=await buildDraft({subject:$('subject').textContent,body:$('bodyText').textContent,attachments});
   if(token!==revision)return;
-  save(eml,'天曜府-未发送草稿.eml');
-  out.textContent=status()?'已生成草稿，尚未发送。请在支持编辑的邮箱里打开并核对附件。':'已生成草稿。当前不在原公示期内，请先核实受理安排。';
- }catch(e){out.textContent=e.message||'生成失败，请手动添加附件。';}
- finally{$('pack').disabled=false;}
+  draftBlob=eml;readyFiles=attachments;
+  out.hidden=true;reviewDelivery();
+ }catch(e){out.textContent=e.message||'生成失败，请改用邮箱手动添加。';}
+ finally{$('prepare').disabled=false;}
 };
+$('skipFiles').onclick=()=>{
+ if(!validName())return;
+ if(['proof','scan','other'].some(k=>$(k).files.length)&&!confirm('改在邮箱里手动添加？本页会清除已选择的文件，保留刚生成的签字函。'))return;
+ clearFiles();summary();reviewDelivery();
+};
+$('pack').onclick=()=>{
+ if(!draftBlob)return;
+ save(draftBlob,'天曜府-未发送草稿.eml');
+ $('packStatus').hidden=false;
+ $('packStatus').textContent=status()?'已生成草稿，尚未发送。请在支持编辑的邮箱里打开并核对附件。':'当前不在原公示期内，草稿仅供留存，请先核实受理安排。';
+};
+$('shareAll').onclick=async()=>{
+ if(!status()||!sharePayload||!draftBlob)return;
+ if(!confirm('即将把签字整函、身份证明及所有已选文件交给你选择的应用。请只选本人的邮件应用，不要选择群聊或公共位置。'))return;
+ try{await navigator.share(sharePayload);toast('请到邮箱检查收件人、主题和所有附件。');}
+ catch(e){if(e.name!=='AbortError')toast('该应用无法接收这些附件，请改为在邮箱里手动添加。');}
+};
+$('changeToSelf').onclick=()=>{deliverByAI=false;status();go('manual');};
+$('returnFiles').onclick=()=>{discardDraft();all('#step4 input[type=checkbox]').forEach(x=>x.checked=false);stage(3);};
+$('saveAgain').onclick=()=>{if(letterFile)save(letterFile,signedName);};
 try{if(location.search)history.replaceState(null,'',location.pathname+location.hash);}catch{}
 reset();status();$('blankTemplate').textContent=content(true);
 window.addEventListener('pageshow',status);document.addEventListener('visibilitychange',()=>{if(!document.hidden)status();});
 setInterval(status,60000);
 function route(){
- if(location.hash==='#manual'||location.pathname.endsWith('/signature-pad.html'))choose('manual');
+ if(step===1&&!chosenService&&(location.pathname.endsWith('/assist.html')||location.hash==='#assist')){
+  $('sender').value='check';provider();
+ }
+ if(location.hash==='#manual'||location.hash==='#assist'||/\/(signature-pad|assist)\.html$/.test(location.pathname)){
+  choose('manual');
+ }
  else if(location.hash==='#ai')choose('ai');
 }
 route();window.addEventListener('hashchange',route);

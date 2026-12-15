@@ -7,7 +7,27 @@
 ## 如果你反对
 
 - **自己办**　[填写姓名、住址和联系方式](https://wym671222-cyber.github.io/tianyaofu-objection-email/#manual)，按真实意见修改，亲笔签署整函。可打印后签名扫描或拍照，也可在屏幕上手签并下载整函 PDF。公示未写明屏幕签名的受理方式，可先向罗工 0755-23335810 确认。
-- **让自己的 AI 帮忙**　在首页点「复制一句话给 AI」，粘贴给自己的助手。也可直接复制[完整一句话](./prompts/一句话提示词.txt)。[执行指引](./SKILL.md)已包含[八项意见和三项请求](./templates/objection-letter.md)。打不开链接时可直接给助手这两个文本。只有已获授权且能带附件发信的助手，才可在你核对并明确确认后代发一次。其余情况只拟稿。
+- **让自己的 AI 帮忙**　在首页点「复制一句话给 AI」，粘贴给自己的助手。也可直接复制[完整一句话](./prompts/一句话提示词.txt)。[执行指引](./SKILL.md)已包含[八项意见和三项请求](./templates/objection-letter.md)。打不开链接时可直接给助手这两个文本。只有已获授权且能带附件发信的助手，才可在你核对并明确确认后代发一次。其余情况仍会引导本人完成材料准备，最后由本人在邮箱发送。
+
+## 已拿到草稿，怎样继续？
+
+[点这里在手机填签、准备附件](https://wym671222-cyber.github.io/tianyaofu-objection-email/assist.html)。也可在首页点「复制一句话给 AI → 复制续办指令」，发回原任务。建议只回复“本机填”，把个人信息留在手机网页。表单不会自动回传。根据实际设备选择发件方式，可单独复制检查指令。网页没有账号访问权，绑定需本人在应用的授权界面完成。
+
+1. 填姓名、天曜府几栋几单元几房（选填）、实际住址和联系方式。勾选同址会自动填入对应住址，请自行核对。
+2. 完整阅读后点「核对无误，弹出手签」，手签并保存整封 PDF。也可以在纸上亲签后拍照或扫描。
+3. 选择有效身份证明复印件。网页签的 PDF 自动加入本机草稿。仅想在邮箱选择证件也可以跳过本地选件。房产证未列作必交，不能替代有效身份证明。
+4. **本人发**可尝试把文件分享到邮件应用、用支持编辑的客户端打开 .eml，或自行添加附件。**AI 发**必须先确认当前任务确实可用本人的账号发送真实附件，再把签字整函和身份证明交给同一任务。上传前请了解平台留存风险。只选一种渠道发送一次。
+
+## 哪些 AI 可以办？
+
+| 场景 | 建议 |
+|---|---|
+| [手机 WorkBuddy 云端工作](https://www.workbuddy.cn/docs/workbuddyapp/features/Homepage) | 云端与手机分开。先查当前任务有无本人邮箱带附件发信工具。缺工具就用手机完成四步，AI 只逐步引导，不必上传证件。支持时回原任务用 [＋ → 手机文件或照片](https://www.workbuddy.cn/docs/workbuddyapp/features/Attachments-and-Skills) 主动添加材料 |
+| 本机 WorkBuddy 或[手机连接电脑](https://www.workbuddy.cn/docs/workbuddyapp/features/Multidevice) | 在电脑端[添加并授权 QQ 邮箱连接器](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector)，回任务启用，核实能否附上实际文件。[我的邮箱](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Mailbox)是助手独立发件身份，不替代个人账号 |
+| 豆包等普通聊天 | 适合问答、拟稿和核对清单。手签、文件选择和本人发送留在手机 |
+| [豆包工作任务](https://www.doubao.com/legal/privacy)或其他个人 Agent | 看当前模式及工具。需有本人邮箱的发件授权、读取指定文件权限、发送真实附件的能力。能读文件、收邮件或打开浏览器均不足以单独证明可代发 |
+
+网站无法让第三方对话自动弹出手机签名窗或登录邮箱。若 AI 只给了云端路径，请直接点上方实际手机链接。
 
 ## 发给谁
 
@@ -25,4 +45,4 @@
 
 - 网页在浏览器内生成材料，不主动上传填写内容，离线也可使用。下载、剪贴板、分享、邮箱或 AI 会按设备和平台设置处理数据。勿将签名、证件、填写后的函或草稿发到群里，也不要提交到本仓库。无需把邮箱密码交给任何人。
 - [市政府公示](https://www.sz.gov.cn/szzt2010/wgkzl/glgk/jgxxgk/gtzy/content/post_13107750.html)和[项目平面图](https://www.szlhq.gov.cn/attachment/1/1778/1778253/13111516.pdf)说明范围。[深圳实施办法](https://www.sz.gov.cn/zfgb/2026/gb1408/content/post_12722485.html)第五、六条和[同类答复](https://www.sz.gov.cn/hdjlpt/detail?pid=3418446&via=pc)供核对条件。具体影响和程序是否满足需要主管部门核查。
-- 离线使用请保存 [index.html](./index.html) 后用浏览器打开。[原签名入口](./signature-pad.html)也可独立打开，现直接签署整函。两个 HTML 文件均自包含，含本地草稿模块 mail.js。
+- 离线使用请保存 [index.html](./index.html) 后用浏览器打开。[原签名入口](./signature-pad.html)也可独立打开，现直接签署整函。手机直达页、首页和原签名页均自包含，含本地草稿模块 mail.js。
