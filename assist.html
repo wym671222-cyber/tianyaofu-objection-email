@@ -7,7 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="theme-color" content="#f7f8f5">
 <title>天曜府裙楼拟改酒店 · 个人异议提交指南</title>
-<meta name="description" content="天曜府1栋四单元裙楼商业拟改酒店，2026年12月23日公示截止。查看官方依据、填写和签署异议函，或复制一句话给自己的 AI。邻居整理，非官方。">
+<meta name="description" content="天曜府1栋四单元裙楼商业拟改酒店，2026年12月23日公示截止。已发先核对收件人和附件，未发可填签、打印或用 AI 办理。邻居整理，非官方。">
 <link rel="icon" href="data:,">
 <style>
 :root{--paper:#f7f8f5;--ink:#162e2b;--sub:#4e6560;--pine:#075949;--edge:#dce4df;--mist:#e6f0eb;--amber:#914218;--warm:#fff3de;--r:18px}
@@ -191,6 +191,52 @@ input:read-only:not([type=file]):not([type=checkbox]){background:#f4f7f5}
  #emailBox{padding:14px}#platforms summary{font-size:15px}
 }
 @media(max-width:370px){#openSignRow .ghost{flex:1 1 auto}#openSignRow .grow{flex:2 0 auto}.stepbar i{display:none}}
+.actions{margin-bottom:18px}
+#sent,#community details{scroll-margin-top:12px}
+#sent{background:var(--warm);border:1px solid #f1dec1;border-radius:15px;padding:0 20px;margin-top:20px}
+#sent>summary{color:#743713;min-height:68px;padding:13px 0}
+#sent>summary span{display:block}
+#sent>summary b{display:block;letter-spacing:.01em;font:600 16px/1.55 ui-monospace,Menlo,Consolas,monospace;margin-top:3px;overflow-wrap:anywhere}
+#sent>div{padding-right:0;color:var(--ink)}
+#sent .card{background:#fffdf9;border-radius:12px;padding:15px;margin-top:12px}
+#sent label.check{margin-top:10px;align-items:flex-start}
+#sent select{margin-top:10px}
+#sent .card p{margin:8px 0 0}
+#sent .tip{margin:0 0 7px}
+#sent .row{gap:8px 20px}
+#sent .row button{min-height:44px}
+#sentResult{margin:12px 0 0;font-weight:550;color:var(--pine)}
+#sentResult.warn{color:var(--amber)}
+#community{margin:26px auto 32px}
+#community h2{font-size:20px}
+#community .recap{margin:8px 0;color:var(--sub);font-size:15px}
+#community pre{margin:10px 0;line-height:1.65;font:inherit;overflow-wrap:anywhere}
+#community .small{font-size:14px}
+#community ul{padding-left:1.3em;margin:10px 0}
+#community li+li{margin-top:8px}
+#community .row{gap:8px 18px}
+#community .row .btn{font-size:15px;min-height:44px}
+#info{margin-top:26px}
+#choices .links{gap:4px 18px;margin:5px 0 0}
+#choices .links .plain{font-size:15px}
+#platforms{margin-top:0}
+#platforms summary{min-height:50px}
+#extraOptions{margin:8px 0;gap:8px}
+#extraOptions button{padding:8px 12px;min-height:44px;font-size:14px}
+#extraOptions button[aria-pressed="true"]{color:white;background:var(--pine)}
+#extraOptions button[aria-pressed="true"]::before{content:'✓'}
+#group{font-size:15px;max-height:36vh;overflow-y:auto}
+@media(max-width:660px){
+ #sent{padding:0 14px;margin-top:15px}
+ #sent>summary{font-size:16px;gap:4px}
+ #sent>summary b{font-size:15px}
+ #sent .card{padding:12px}
+ #community h2{font-size:18px}
+ #community{margin:20px auto 24px}
+ #community .row{gap:4px 12px}
+ #choices .links{justify-content:space-between;gap:4px 8px}
+}
+@media(max-width:365px){#sent>summary b{font-size:14px}#sent>summary{font-size:15px}#choices .links .plain{font-size:14px}}
 </style>
 </head>
 <body>
@@ -229,12 +275,38 @@ input:read-only:not([type=file]):not([type=checkbox]){background:#f4f7f5}
 <p id="periodNote" class="notice" hidden></p>
 <div class="inner">
 <section class="actions" id="choices" tabindex="-1">
-<h2>如果你反对，可以这样提交</h2>
-<p class="sub">个人可直接反馈，无需等联名。请备好有效身份证明复印件，异议函须本人签名。</p>
+<h2>还没提交？这样表达反对意见</h2>
+<p class="sub">不用等联名或统一模板。备好本人签字的整封意见函和有效身份证明复印件，发邮件或邮寄。</p>
 <div class="paths">
 <button class="path" id="byHand" aria-controls="manual" aria-expanded="false"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1ZM17 4l3 3"/></svg></i><span>自己填表签名<small>手机手签，或打印后签字</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 <button class="path ghost" id="byAI" aria-controls="ai manual" aria-expanded="false"><i class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9ZM19 2v6m-3-3h6m-2 12v5m-2.5-2.5h5"/></svg></i><span>复制一句话给 AI<small>逐步问答，按邮箱能力办理</small></span><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 6V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button>
 </div>
+<details id="sent"><summary><span>已发请自查，部分旧稿邮箱有误<b id="officialEmail">longhglj@pnr.sz.gov.cn</b></span></summary><div>
+<p class="tip">打开自己邮箱的「已发送」，展开收件人看完整地址。无需粘贴邮件、截图或提供证件。</p>
+<div class="row"><button class="plain" data-copy="officialEmail">复制正确邮箱</button><a href="https://www.szlhq.gov.cn/xxgk/xwzx/tzgg/content/post_13111516.html" target="_blank" rel="noreferrer">核对公示第四条 ↗</a></div>
+<div class="card">
+<label for="receipt"><strong>对照上面的邮箱，实际发到哪里了？</strong></label>
+<select id="receipt" autocomplete="off">
+<option value="">请选择核对结果</option>
+<option value="right">地址正确，暂未收到退信</option>
+<option value="wrong">发错地址，或确认投递失败</option>
+<option value="unknown">投递状态不明，或收到延迟通知</option>
+<option value="other">只联系过管家、街道或 12345 等</option>
+</select>
+<fieldset id="checks" hidden>
+<legend class="small padtop">请打开附件，对照自己实际发出的内容逐项勾选。</legend>
+<label class="check"><input type="checkbox"><span>标题为「<span class="prefix"></span>姓名」，保留加号，姓名换成本人真名。</span></label>
+<label class="check"><input type="checkbox"><span>整函写清本人意见、真实姓名、住址和联系方式，全部页面齐全，有本人签名。</span></label>
+<label class="check"><input type="checkbox"><span>已附清晰的有效身份证明复印件。</span></label>
+</fieldset>
+<p id="sentResult" role="status"></p>
+<p id="misdirect" class="small" hidden>如误发了证件或签名，尽快查看原邮箱的撤回选项，联系邮箱客服处理。撤回未必成功，别在群里传截图。</p>
+<button type="button" id="revisit" class="plain" hidden>返回提交入口 ↑</button>
+</div>
+<p>漏件、只打了姓名、旧稿没写清意愿或不确定是否收到，请先问<a href="tel:075523335810">罗工 0755-23335810</a>如何核实或补正。模板更新本身无需重发。</p>
+<details><summary>复制给 AI，只帮我自查</summary><div><p id="checkPrompt">请带我在自己的邮箱核对天曜府公示反馈，一次问一项，先问「已发送」的收件人是否为 longhglj@pnr.sz.gov.cn、有无退信，再核对公示要求的标题、个人意见、真名、住址、联系方式、签名整函和有效身份证明复印件。我只回复核对结果，不索要私人内容、截图或文件，不访问邮箱，不生成新邮件或重发。缺项或状态不明请提示先问罗工 0755-23335810。自查页 https://wym671222-cyber.github.io/tianyaofu-objection-email/#sent</p><button class="plain" data-copy="checkPrompt">复制自查指令</button></div></details>
+</div></details>
+<div class="row links"><button class="plain" data-blank>空白函 PDF ↓</button><button class="plain" data-copy="blankTemplate">复制空白函</button><button class="plain" data-copy="group">复制群公告</button></div>
 <details id="platforms"><summary>我的 AI 能代发吗？在哪里绑定邮箱？</summary><div>
 <p><strong>手机 WorkBuddy · 云端工作</strong>　先在当前任务查本人邮箱连接器。没有带附件的发信工具，仍可逐步问答、拟稿。请用手机浏览器填签，再在自己的邮箱里加附件。云电脑看不到你在本页选择的文件。<a href="https://www.workbuddy.cn/docs/workbuddyapp/features/Homepage" target="_blank" rel="noreferrer">查看运行环境 ↗</a></p>
 <p><strong>本机 WorkBuddy · 手机连接电脑</strong>　在电脑的插件或连接器管理页添加本人 QQ 邮箱，按官方页面用 QQ 邮箱 App 扫码授权，回任务「＋ → 连接器」启用。手机连接电脑时，未授权的连接器需回电脑授权。「我的邮箱」是独立助手邮箱。<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Connector" target="_blank" rel="noreferrer">连接器 ↗</a> · <a href="https://www.workbuddy.cn/docs/workbuddyapp/features/Multidevice" target="_blank" rel="noreferrer">连接电脑 ↗</a> · <a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Mailbox" target="_blank" rel="noreferrer">助手邮箱 ↗</a></p>
@@ -250,7 +322,7 @@ input:read-only:not([type=file]):not([type=checkbox]){background:#f4f7f5}
 <p class="periodCopy notice" hidden></p>
 <div class="row padtop"><button data-manual>在这里填表签名</button><button class="ghost" data-copy="fullPrompt">重新复制</button></div>
 <p class="tip">上次只拿到了草稿？可以直接用下面的表单，或复制续办指令发回原对话。</p><button class="plain" data-copy="rescue">复制续办指令</button>
-<details id="noWeb"><summary>查看完整指令和补救办法</summary><div><pre id="fullPrompt">请逐步带我办理天曜府裙楼改酒店的个人反对意见，即使你不能发邮件也要带我完成。首轮只问并等我回答：「你的真实姓名？天曜府几栋几单元几房（选填）？实际住址和联系方式？准备用哪个本人邮箱，在当前任务绑定了吗？」同时给我可点的手机填签入口 https://wym671222-cyber.github.io/tianyaofu-objection-email/assist.html ，我可只在网页填，回复“本机填”，先别输出草稿或索要证件。之后每次只带我完成下一步，查本人邮箱连接器、授权及真实附件能力，能绑定就教我去官方入口，不能也要引导我在手机核对整函、弹窗亲签、选有效身份证明复印件、用自己邮箱加两类附件。仅支持本人邮箱带附件代发且我愿意时才请我把签字整函和证明传回原会话。按 https://wym671222-cyber.github.io/tianyaofu-objection-email/SKILL.md 预览账号、收件人、标题、正文和附件，经我明确确认后，限北京时间2026年12月14日至23日单发一次到 longhglj@pnr.sz.gov.cn ，标题为“天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名”（替换姓名），不代签，不试发，缺件或过期不发。</pre><button data-copy="fullPrompt">复制完整指令</button><p class="padtop">上次已经得到一份草稿？在原对话补发下面这句话，无需重新开始。</p><pre id="rescue">请继续刚才的天曜府异议办理。即使没有发信权限也请先问我姓名、天曜府几栋几单元几房（选填）、实际住址、联系方式、准备用哪个本人邮箱和绑定状态，给我手机填签链接 https://wym671222-cyber.github.io/tianyaofu-objection-email/assist.html 后等我回答。之后每轮只确认一步，带我完成邮箱设置、亲签、选件，再到本人邮箱核对附件，不要再只给草稿，不要试发或代签。</pre><button class="plain" data-copy="blankTemplate">复制空白函文字</button></div></details>
+<details id="noWeb"><summary>查看完整指令和补救办法</summary><div><pre id="fullPrompt">请逐步带我办理天曜府裙楼改酒店的个人反对意见，即使你不能发邮件也要带我完成。仅当我提到已发过或投递结果不明时，先带我自查 https://wym671222-cyber.github.io/tianyaofu-objection-email/#sent ，不索要材料、不重发。其余情况首轮只问并等我回答：「你的真实姓名？天曜府几栋几单元几房（选填）？实际住址和联系方式？准备用哪个本人邮箱，在当前任务绑定了吗？」同时给我可点的手机填签入口 https://wym671222-cyber.github.io/tianyaofu-objection-email/assist.html ，我可只在网页填，回复“本机填”，先别输出草稿或索要证件。之后每次只带我完成下一步，查本人邮箱连接器、授权及真实附件能力，能绑定就教我去官方入口，不能也要引导我在手机核对整函、弹窗亲签、选有效身份证明复印件、用自己邮箱加两类附件。仅支持本人邮箱带附件代发且我愿意时才请我把签字整函和证明传回原会话。按 https://wym671222-cyber.github.io/tianyaofu-objection-email/SKILL.md 预览账号、收件人、标题、正文和附件，经我明确确认后，限北京时间2026年12月14日至23日单发一次到 longhglj@pnr.sz.gov.cn ，标题为“天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名”（替换姓名），不代签，不试发，缺件、已提交、状态不明或过期不发。</pre><button data-copy="fullPrompt">复制完整指令</button><p class="padtop">上次已经得到一份草稿？在原对话补发下面这句话，无需重新开始。</p><pre id="rescue">请继续刚才的天曜府异议办理。如我说已发或不确定，先做已发自查，不再代发。即使没有发信权限也请先问我姓名、天曜府几栋几单元几房（选填）、实际住址、联系方式、准备用哪个本人邮箱和绑定状态，给我手机填签链接 https://wym671222-cyber.github.io/tianyaofu-objection-email/assist.html 后等我回答。之后每轮只确认一步，带我完成邮箱设置、亲签、选件，再到本人邮箱核对附件，不要再只给草稿，不要试发或代签。</pre><button class="plain" data-copy="blankTemplate">复制空白函文字</button></div></details>
 </section>
 <section class="panel" id="manual" hidden tabindex="-1">
 <div class="row spread"><h2 id="stageTitle">填写个人信息</h2><button class="plain" id="reset">清空本页</button></div>
@@ -265,7 +337,16 @@ input:read-only:not([type=file]):not([type=checkbox]){background:#f4f7f5}
 <div class="cols"><label class="field">实际住址<input id="address" maxlength="110" placeholder="填写本人实际居住地址" required></label>
 <label class="field">联系方式<input id="contact" maxlength="70" placeholder="常用电话或电子邮箱" required></label></div>
 <p class="small padtop">填写的房号会写入函中。房号和房产证均未列为个人必交项，房号不填也可办理。</p>
-<details><summary>补充我的具体顾虑（选填）</summary><div><label for="extra" class="small">可写本人在出入口、停车、噪声等方面的实际情况，不要填身份证号或他人信息。</label><textarea id="extra" rows="3" maxlength="180" placeholder="写下你希望主管部门具体核查的问题"></textarea></div></details>
+<details><summary>补充我的具体顾虑（选填）</summary><div>
+<p class="small">可选多项，再点一次移除。下方文字可删改，申请延期不改变当前截止日。</p>
+<div class="row" id="extraOptions">
+<button class="ghost" type="button" data-idea="请核实实际施工内容、时间与相关许可或登记范围是否一致，并说明核查结果。">施工范围</button>
+<button class="ghost" type="button" data-idea="请对照停车规划和使用约定，核查车位分区及通道设置是否影响居民使用。">车位划分</button>
+<button class="ghost" type="button" data-idea="请说明街道前期调研中收集的不同意见如何记录、转交和处理。">调研反馈</button>
+<button class="ghost" type="button" data-idea="请核查本次申请是否需要市级行业主管部门事先同意，如需要，请说明是否已取得书面意见。">行业审批</button>
+<button class="ghost" type="button" data-idea="建议延长意见征集时间，并考虑安排听证或座谈，听取受影响居民的意见。">听证与延期</button>
+<button class="ghost" type="button" data-idea="请说明五年期满后的监管和恢复安排，若拟申请续期或变更用途，如何保障相关业主的知情和参与。">五年期满</button>
+</div><label for="extra" class="small">可写本人在出入口、停车、噪声等方面的实际情况，不要填身份证号或他人信息。</label><textarea id="extra" rows="3" maxlength="320" placeholder="写下你希望主管部门具体核查的问题"></textarea></div></details>
 <div id="emailBox">
 <label class="field" for="sender">准备怎么发邮件？</label>
 <select id="sender">
@@ -318,7 +399,7 @@ input:read-only:not([type=file]):not([type=checkbox]){background:#f4f7f5}
 <label class="field" id="scanLine">本人签署的整函（可多选）<input id="scan" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label>
 <p id="autoPDF" class="padtop">已包含本页签署的整函 PDF。</p>
 <label class="field">有效身份证明复印件（可多选）<input id="proof" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label>
-<details><summary>本人决定另附补充材料（可选）</summary><div><p class="small">公示未把房产证列为个人必交项。非必要不附，避免透露其他人信息。</p><label class="field">其他证明<input id="other" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label></div></details>
+<details><summary>本人决定另附补充材料（可选）</summary><div><p class="small">房产证、购房合同均未列为个人必交项。可按需补充规划答复、合同车位条款页、现场照片或本人调研记录。请先遮去他人信息及无关内容。</p><label class="field">其他证明<input id="other" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.heic,.heif,.webp"></label></div></details>
 <p class="tip" id="fileSummary" aria-live="polite"></p>
 <label class="check"><input type="checkbox" id="verified"><span>我已核对本人签字整函和证件，确认文件完整、清晰，愿将所选文件一起加入本机草稿。</span></label>
 
@@ -337,7 +418,7 @@ input:read-only:not([type=file]):not([type=checkbox]){background:#f4f7f5}
 <p id="transfer"></p>
 <p class="tip">只有当前任务已确认可从本人邮箱带附件发出，并且你愿意让 AI 平台处理文件时才上传。网页不会帮你上传。上传后服务商可能留存材料。</p>
 <button class="wide" data-copy="continueAI">复制给 AI 的下一步</button>
-<details><summary>查看续办内容</summary><div><pre id="continueAI">请核对这个会话里实际收到的本人签字整函和有效身份证明复印件，缺文件就停下来问我。先检查本人邮箱账号及外发真实附件能力，展示发件账号、唯一收件人 longhglj@pnr.sz.gov.cn 、标题“天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名”（替换姓名）、正文和实际附件清单。未收到我对此成稿的明确确认不得发送。仅限北京时间2026年12月14日至23日单发一次，不试发、不代签。没有权限就继续引导我在本人邮箱添加附件。</pre></div></details>
+<details><summary>查看续办内容</summary><div><pre id="continueAI">请核对这个会话里实际收到的本人签字整函和有效身份证明复印件，缺文件就停下来问我。先检查本人邮箱账号及外发真实附件能力，展示发件账号、唯一收件人 longhglj@pnr.sz.gov.cn 、标题“天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名”（替换姓名）、正文和实际附件清单。未收到我对此成稿的明确确认不得发送。仅限北京时间2026年12月14日至23日单发一次，不试发、不代签。已发过或结果不明时先自查，不再投递。没有权限就继续引导我在本人邮箱添加附件。</pre></div></details>
 <button id="changeToSelf" class="plain">改用自己的邮箱发送</button>
 </div>
 <div id="localSend">
@@ -357,32 +438,57 @@ input:read-only:not([type=file]):not([type=checkbox]){background:#f4f7f5}
 <button id="openMail" class="wide padtop">打开邮箱填写邮件（不含附件）</button>
 </div>
 <h3 class="padtop">最后在实际邮件里核对</h3>
-<label class="check todo"><input type="checkbox"><span>收件人、标题、姓名与自己的发件账号无误</span></label>
+<label class="check todo"><input type="checkbox"><span>已确认没有重复提交，收件人、标题、姓名与本人发件账号无误</span></label>
 <label class="check todo"><input type="checkbox"><span>已添加本人签署的整封异议函</span></label>
 <label class="check todo"><input type="checkbox"><span>已添加有效身份证明复印件</span></label>
 <p id="sendNotes" class="tip">网页不会代发。本人发或授权 AI 代发只选一种。保留已发记录并留意退信。发出不代表已受理，状态不明请先核实，避免重复。</p>
 </div>
 </section>
+<section id="community" aria-labelledby="communityTitle">
+<div class="row spread"><h2 id="communityTitle">邻里进展与协助</h2><span class="small">截至 12 月 15 日 12:31</span></div>
+<p class="recap">有邻居已发邮件，也有人联系了管家。现场张贴、逐户通知和联名安排尚未确认。群内报数不代表官方受理。</p>
+<details id="help"><summary>想提醒更多邻居？转发、张贴、联系管家</summary><div>
+<p>群里可以置顶最新指南，提醒用过旧模板的邻居先查收件人。线下请先确认允许张贴，使用空白公告，不收集住户资料。</p>
+<div class="row padtop"><button data-copy="group">复制群公告</button><a class="btn ghost" target="_blank" rel="noreferrer" href="https://wym671222-cyber.github.io/tianyaofu-objection-email/poster.pdf">A4 张贴版 PDF ↗</a><button class="plain" id="showQR">展示二维码</button></div>
+<h3 class="padtop">可给管家发这段话</h3>
+<pre id="manager">您好，天曜府 1 栋四单元裙楼商业拟改酒店，公示期为 2026 年 12 月 14 日至 23 日。烦请告知现场公示的具体位置、张贴时间及线上链接，并协助在各单元公告栏和物业平台转发原文、逐户提醒业主。请告知通知进度和后续咨询方式，谢谢！
+公示原文 https://www.szlhq.gov.cn/xxgk/xwzx/tzgg/content/post_13111516.html</pre>
+<button class="ghost" data-copy="manager">复制给管家</button>
+<p class="small padtop">公示列出的项目现场在民治街道腾龙路与天英街交会处西南侧。可自行查看并记下时间、位置，避免拍到人脸和车牌。逐户提醒是协助请求。</p>
+</div></details>
+<details id="more"><summary>联系过街道、物业或 12345，还要提交吗？</summary><div>
+<p><strong>若要参加本次公示反馈，请在公示期内发邮件或邮寄书面意见。</strong>前期调研、接龙、通知管家或 12345 工单都不能当作这次公示的收件凭证。已按公示提交过的，先核对，避免重复。</p>
+<p>另有通知或张贴方面的疑问，可通过<a href="tel:12345">深圳 12345</a>咨询，保留工单号。只写亲自观察到的时间、地点和情况。</p>
+<pre id="askCity">我想咨询天曜府 1 栋四单元裙楼建筑物功能转换公示的情况。请协助核实现场公示位置、起止时间及通知渠道，并告知如何查询本人的书面反馈是否收到、如需补正应如何办理。谢谢。</pre>
+<div class="row"><button class="ghost" data-copy="askCity">复制咨询话术</button><a href="https://www.sz.gov.cn/hdjlpt/detail?pid=3297520" target="_blank" rel="noreferrer">12345 受理说明 ↗</a></div>
+</div></details>
+<details id="evidence"><summary>停车、施工、街道调研，哪些材料有用？</summary><div>
+<p>以下都是<strong>可选佐证</strong>。有原件且愿意提供时，再说明来源、日期和希望核查的问题。没有也可以先表达本人的意见。</p>
+<ul>
+<li><strong>规划用途</strong>　主管部门此前对项目用途的书面答复，可请对照本次申请说明变化。</li>
+<li><strong>车位约定</strong>　本人合同中有关车位的条款页，可请核查停车资源如何分配。</li>
+<li><strong>现场通行</strong>　自己拍摄的围栏、车位标识或通道照片，可写明时间地点，询问是否影响通行。</li>
+<li><strong>街道调研</strong>　本人参与调研的记录及答复，可询问意见如何处理。未参与时不用代别人表态。</li>
+</ul>
+<p>提交前遮去无关合同信息、车牌、人脸和他人资料。不要把合同全文、聊天截图或其他住户证件发到群内。可在填表第 1 步选要补充的问题，第 3 步按需附材料。</p>
+<p class="small">具体车位数量、此前是否停工或作过书面承诺，都需要原始文件印证。没有依据时可请求核查施工许可及实际范围，避免直接断言违规。</p>
+</div></details>
+</section>
 <section id="info">
-<h2>提交前常见问题</h2>
+<h2>公示原文与常见问题</h2>
 <details><summary>公示具体改哪里？有哪些影响待核实？</summary><div>
-<p>深圳市龙华东二股份合作公司申请将天曜府（A818-0477）1 栋四单元裙楼首层局部及 2 至 5 层，共 5360.09 平方米，从商业临时改为旅馆业（酒店），为期 5 年。公示期为 2026 年 12 月 14 日至 23 日，公示后再按程序处理。</p>
+<p>深圳市龙华东二股份合作公司申请将天曜府（A818-0477）1 栋四单元裙楼首层局部及 2 至 5 层，共 5360.09 平方米，从商业临时改为旅馆业（酒店），为期 5 年。本次公示的是申请方案，公示后再按程序处理。</p><p>市、区网页落款日期不同。两份正文的意见收集期均为 <b>2026 年 12 月 14 日至 23 日</b>，共 10 个自然日，周末计入。</p>
 <p>邻居关注出入口是否与住宅分开、停车与接送如何安排、消防疏散、噪声和隐私。这些是请主管部门核查的问题。仅凭平面图无法判断公共区域权属或具体车位占用。</p>
 <p class="row"><a href="https://www.sz.gov.cn/szzt2010/wgkzl/glgk/jgxxgk/gtzy/content/post_13107750.html" target="_blank" rel="noreferrer">市政府公示 ↗</a><a href="https://www.szlhq.gov.cn/attachment/1/1778/1778253/13111516.pdf" target="_blank" rel="noreferrer">项目平面图 PDF ↗</a></p>
 </div></details>
-<details><summary>已经发过邮件，怎么检查有没有发错？</summary><div>
-<p>请在「已发送」里对照，正确邮箱为 <b>longhglj@pnr.sz.gov.cn</b>。旧模板中以 longhgh 开头的地址有误，勿使用。</p>
-<p>标题按「<span class="prefix"></span>姓名」填写，保留加号，把姓名换成自己的真实姓名。再检查签字整函、住址、联系方式、身份证明是否齐全。</p>
-<p>若邮件投错，请确认正确渠道后及时提交，并留意误发证件的隐私风险。有退信、漏件或不确定是否收到，可先致电<a href="tel:075523335810">罗工 0755-23335810</a>核实补交方式，避免反复发送。</p>
-</div></details>
-<details><summary>谁可以反馈？需要房产证吗？</summary><div><p>任何个人都可以独立反馈，包括租户。个人须提供真实姓名并由本人签名、有效身份证明复印件、住址和联系方式。公示没有单列房产证或房号为必交项。单位、组织请按公示第四条办理盖章及证明。</p><p>请亲笔签署整函，不要只打字或发送一张独立签名图。公示未明确屏幕签名的受理方式，可先电话确认，或打印签名后扫描、拍照。</p><p>请勿在群里发证件、签名、填写好的函或邮件草稿。网页本地生成材料，下载、复制或分享后，文件和剪贴板由你的设备及所用应用管理。</p></div></details>
+<details><summary>谁可以反馈？需要房产证吗？</summary><div><p>任何个人都可以独立反馈，包括租户。个人须提供真实姓名并由本人签名、有效身份证明复印件、住址和联系方式。公示没有单列房产证、购房合同或房号为个人必交项。单位、组织请按公示第四条办理盖章及证明。</p><p>请亲笔签署整函，不要只打字或发送一张独立签名图。公示未明确屏幕签名的受理方式，可先电话确认，或打印签名后扫描、拍照。身份证明须提供复印件，若只有手机照片，可先向罗工确认格式。</p><p>请勿在群里发证件、签名、填写好的函或邮件草稿。网页本地生成材料，下载、复制或分享后，文件和剪贴板由你的设备及所用应用管理。</p></div></details>
 <details><summary>是否需要业主同意？异议函怎么写？</summary><div>
 <p>市规自局就同类问题答复，登记为商业的住宅配套商业原则上可按规定申请临时改为酒店，仍需满足转换条件。申请涉及相关业主利益时，需提交相关业主同意的书面意见。若改变共有部分功能，另有法定比例的书面同意要求。</p>
-<p>本项目涉及哪些业主、是否改变共有部分、是否完成相应程序，都需要主管部门核实。模板提出八项核查意见，明确请求暂缓办理或不予批准、补齐并依法公开相关材料、反馈处理结果。请结合实际修改。</p>
-<p class="row"><a href="https://www.sz.gov.cn/zfgb/2026/gb1408/content/post_12722485.html" target="_blank" rel="noreferrer">实施办法第五、六条 ↗</a><a href="https://www.sz.gov.cn/hdjlpt/detail?pid=3418446&amp;via=pc" target="_blank" rel="noreferrer">市规自局同类答复 ↗</a></p>
+<p>本项目涉及哪些业主、是否改变共有部分、是否完成相应程序，都需要主管部门核实。模板提出八项核查意见，明确请求暂缓办理或不予批准、补齐并依法公开相关材料、反馈处理结果。请结合实际修改。</p><p>公示的申请年限是 5 年。根据实施办法第十、十一条，续期等另有程序。期满未获续期或土地用途变更批准的，应恢复原功能。</p>
+<p class="row"><a href="https://www.sz.gov.cn/zfgb/2026/gb1408/content/post_12722485.html" target="_blank" rel="noreferrer">实施办法第五至十一条 ↗</a><a href="https://www.sz.gov.cn/hdjlpt/detail?pid=3418446&amp;via=pc" target="_blank" rel="noreferrer">市规自局同类答复 ↗</a></p>
 <details><summary>展开空白异议函全文</summary><div><button data-copy="blankTemplate">复制空白函</button><pre id="blankTemplate"></pre></div></details>
 </div></details>
-<details><summary>不用 AI 或邮箱，如何打印和邮寄？</summary><div>
+<details><summary>不用邮箱，怎么打印和邮寄？</summary><div>
 <p>打印后填好真实信息、日期并亲笔签名，附本人有效身份证明复印件。公示期内寄出，日期以邮戳为准。</p>
 <p>寄至深圳市龙华区龙华街道清湖路壹点规划馆，罗工收，<a href="tel:075523335810">0755-23335810</a>。信封请注明「天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见」。</p>
 <div class="row padtop"><button data-blank>下载空白函 PDF</button><button class="ghost" id="printBlank">打印空白函</button></div>
@@ -527,12 +633,27 @@ const HOME='https://wym671222-cyber.github.io/tianyaofu-objection-email/';
 
 const [heading,recipient,intro]=TEMPLATE.split('\n\n');
 const core=TEMPLATE.split('\n\n').slice(3,-1).join('\n\n');
-const groupText='各位邻居，天曜府 1 栋四单元裙楼商业拟改酒店，公示反馈至 2026 年 12 月 23 日。如你反对，可独立提交，不用等联名。点开指南自己填表签名，或复制一句话给自己的 AI。请备好有效身份证明复印件，证件和签字函不要发群里。\n'+HOME;
+const groupText="【天曜府裙楼拟改酒店｜12 月 23 日反馈截止】\n1 栋四单元裙楼 1 层局部和 2–5 层商业拟改酒店 5 年。公示期为 2026 年 12 月 14 日至 23 日。\n\n部分旧模板邮箱有误，请先查「已发送」里的完整地址、签名、附件和退信。齐全不用重发，错投或漏件可问罗工 0755-23335810。\n正确邮箱 longhglj@pnr.sz.gov.cn\n邮件标题 天曜府项目1栋四单元裙楼建筑物功能转换公示反馈意见+姓名（换成真名）\n\n未发可独立提交，不用等联名。若反对，可用指南填签或请 AI 协助。写清意见、真名、住址和联系方式，将本人签字整函和有效身份证明复印件发邮件或邮寄。管家通知和 12345 工单不能替代。证件和签字函勿发群里。\n\n官方公示 https://www.szlhq.gov.cn/xxgk/xwzx/tzgg/content/post_13111516.html\n邻居指南（含已发自查）\nhttps://wym671222-cyber.github.io/tianyaofu-objection-email/";
 const signedName='天曜府-已签异议函.pdf';
 const day=()=>new Date(Date.now()+28800000).toISOString().slice(0,10);
 const cnDate=()=>day().split('-').join('/').replace('/','年').replace('/','月')+'日';
 let reviewDate='',mode='',step=1,signature=null,letterFile=null,stamp='',toastTimer,activePointer=null,lines=[],revision=0;
 let draftBlob=null, readyFiles=[], sharePayload=null, deliverByAI=false, savedAddress='';
+function sentGuide(live){
+ const kind=$('receipt').value,ok=kind==='right',complete=all('#checks input').every(c=>c.checked);
+ $('checks').hidden=!ok;
+ $('misdirect').hidden=kind!=='wrong';
+ $('revisit').hidden=!(live&&['wrong','other'].includes(kind));
+ const results={
+ '':'自查只在本页进行，网页无法查询是否受理。',
+ right:complete?'按你的勾选，基本材料已齐。保存已发记录并留意退信，无需因更换模板重复发。已发送不代表已受理。':'逐项检查邮件标题和两类材料。若有缺项，联系罗工问清补正方式，先别重发。',
+ wrong:'已确认未送到公示邮箱、也未通过其他正式渠道提交的，请在公示期内核对地址和材料后正确提交一次。若已纠正过，无需再发。',
+ unknown:'先查看投递状态，区分延迟与退回。致电罗工核实是否收到，再决定是否补交，避免重复。',
+ other:'联系管家、参加调研或拨打 12345 不等于完成公示反馈。如要参加，可在期内用电子邮件或邮寄提交书面意见。'
+ };
+ $('sentResult').textContent=!live?'当前不在原公示期内。请先联系罗工核实最新安排，不要直接重发。':results[kind];
+ $('sentResult').classList.toggle('warn',!live||(!!kind&&!(ok&&complete)));
+}
 function status(){
  const now=day(),before=now<'2026-12-14',past=now>'2026-12-23',live=!before&&!past;
  $('period').textContent=before?'尚未开始':past?'公示期已过':'正在公示';
@@ -541,6 +662,8 @@ function status(){
  $('periodNote').hidden=live;
  $('periodNote').textContent=(before?'尚未到公示期。':'原公示期限已过。')+'本页仅供查阅和准备草稿，请先向罗工 0755-23335810 核实当前受理安排。';
  for(const el of all('.periodCopy')){el.textContent=$('periodNote').textContent;el.hidden=live;}
+ sentGuide(live);
+ $('byHand').closest('section').querySelector('h2').textContent=live?'还没提交？这样表达反对意见':'查阅指南与准备材料';
  $('openMail').disabled=!live;
  $('mailtoHint').hidden=$('sendNotes').hidden=$('openMail').hidden=!live;
  $('sendHeader').textContent=live?'用自己的邮箱发送':'仅准备邮件草稿';
@@ -562,6 +685,7 @@ function showDialog(id){const d=$(id);if(d.showModal)d.showModal();else d.setAtt
 function closeDialog(d){if(d.close)d.close();else d.removeAttribute('open');}
 all('[data-dismiss]').forEach(b=>b.onclick=()=>closeDialog(b.closest('dialog')));
 async function copy(id){
+ if(id==='group')status();
  if((id==='subject'||id==='bodyText')&&!validName())return false;
  const text=$(id).textContent;
  let done=false;
@@ -573,8 +697,8 @@ async function copy(id){
   try{done=document.execCommand('copy')===true;}catch{}input.remove();
  }
  if(done){
-  if(id==='group')$('groupStatus').textContent='已复制公开通知，不含个人信息。';
-  else toast(id==='fullPrompt'?'已复制，去自己的 AI 私聊粘贴':'已复制');
+  if(id==='group'&&$('shareBox').open)$('groupStatus').textContent='已复制公开通知，不含个人信息。';
+  else toast(id==='group'?'已复制群公告，不含个人信息':id==='fullPrompt'?'已复制，去自己的 AI 私聊粘贴':'已复制');
  }else{
   $('fallbackText').value=text;showDialog('fallback');$('fallbackText').select();
  }
@@ -583,6 +707,20 @@ async function copy(id){
 all('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy));
 all('.prefix').forEach(s=>s.textContent=PREFIX);
 $('shareGuide').onclick=()=>{status();$('groupStatus').textContent='';showDialog('shareBox');};
+$('showQR').onclick=$('shareGuide').onclick;
+$('receipt').onchange=()=>{all('#checks input').forEach(c=>c.checked=false);status();};
+$('checks').onchange=()=>status();
+$('revisit').onclick=()=>{if(status()){$('sent').open=false;go('choices');}};
+function syncIdeas(){
+ for(const b of all('[data-idea]'))b.setAttribute('aria-pressed',String($('extra').value.includes(b.dataset.idea)));
+}
+$('extra').addEventListener('input',syncIdeas);
+for(const b of all('[data-idea]'))b.onclick=()=>{
+ const box=$('extra'),idea=b.dataset.idea;
+ const updated=box.value.includes(idea)?box.value.replace(idea,''):(box.value+idea);
+ if(updated.length>box.maxLength){toast('补充文字已达上限，请在下方精简后再添加。');return;}
+ box.value=updated;box.dispatchEvent(new Event('input',{bubbles:true}));
+};
 all('#info>details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)all('#info>details').forEach(other=>{if(d!==other)other.open=false;});}));
 let chosenService=false;
 function choose(which,jump=true){
@@ -688,6 +826,7 @@ function reset(){
  $('identity').reset();chosenService=false;savedAddress='';$('address').readOnly=false;$('room').value='';syncAddress();provider();$('opinion').value=core;$('fallbackText').value='';
  all('input,textarea').forEach(c=>c.setCustomValidity(''));
  $('editWrap').open=false;$('person').value='';$('contact').value='';$('address').value='';$('extra').value='';
+ syncIdeas();$('receipt').value='';all('#checks input').forEach(c=>c.checked=false);
  $('who').textContent='';$('letterText').textContent='';$('fileSummary').textContent='';
  stage(1,false);
 }
@@ -802,7 +941,9 @@ function pages(blank=false){
   if(bodyLines.length)bodyLines[bodyLines.length-1].gap+=16;
  }
  // 最后五行与签署信息一起排版，避免签名区单独成页或签入额外内容。
- const keep=Math.max(0,bodyLines.length-5);
+ let keep=Math.max(0,bodyLines.length-5);
+ const supplement=bodyLines.findIndex(row=>row.text.startsWith('本人补充意见：'));
+ if(supplement>=0&&supplement<keep&&bodyLines.slice(supplement).reduce((h,r)=>h+r.gap,fields.length*57+145)<1900)keep=supplement;
  const finalHeight=bodyLines.slice(keep).reduce((h,r)=>h+r.gap,fields.length*57+145);
  bodyLines.forEach(({text,gap,keepNext},i)=>{
   if(i===keep&&y+finalHeight>2185||y+(keepNext?51:0)>2160)start();
@@ -972,6 +1113,12 @@ reset();status();$('blankTemplate').textContent=content(true);
 window.addEventListener('pageshow',status);document.addEventListener('visibilitychange',()=>{if(!document.hidden)status();});
 setInterval(status,60000);
 function route(){
+ const entry=location.hash.slice(1);
+ if(['sent','help','more','evidence'].includes(entry)){
+  $(entry).open=true;
+  const summary=$(entry).querySelector('summary');
+  summary.focus({preventScroll:true});$(entry).scrollIntoView({block:'start'});return;
+ }
  if(step===1&&!chosenService&&(location.pathname.endsWith('/assist.html')||location.hash==='#assist')){
   $('sender').value='check';provider();
  }
